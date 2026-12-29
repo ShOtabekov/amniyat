@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AMNIYAT — Академия киберамнията</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.1/latin-600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.1/cyrillic-600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.1/latin-700.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5.0.1/cyrillic-700.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5.2.5/cyrillic.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/onest@5.2.5/latin.css" />
+<style>
+:root{
+  --ink:#16203a; --dim:#5a6782; --bg:#e9edf4; --surface:#fff; --line:#d6deea;
+  --indigo:#1b3a6e; --indigo-2:#2d5aa8; --indigo-deep:#0d1c38;
+  --navy:#0f1f3d;
+  --gold:#c08a24; --gold-2:#e0a93c; --gold-soft:#f6e6c4;
+  --teal:#0e6a62; --teal-soft:#e0f0ee;
+  --rose:#9b2440;
+  --r:14px;
+  --maxw:1180px;
+  font-family:"Onest Variable","Onest","Segoe UI",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.55;
+}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3{font-family:"Unbounded","Onest Variable",system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;border-radius:10px;padding:.7rem 1.25rem;border:1.5px solid transparent;cursor:pointer;transition:.15s}
+.btn-gold{background:var(--gold-2);color:#1b1402;border-color:var(--gold-2)}
+.btn-gold:hover{background:var(--gold)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-line{background:var(--surface);border-color:#b9c6da;color:var(--indigo)}
+.btn-line:hover{background:#f1f5fb}
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(15,31,61,.95);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:1.5rem;height:68px}
+.logo{display:flex;align-items:center;gap:.65rem;margin-right:auto}
+.mark{font-family:"Unbounded";font-weight:700;font-size:1.3rem;letter-spacing:.04em;color:#fff}
+.mark b{color:var(--gold-2)}
+.logo small{display:block;font-size:.72rem;color:#aebbd6;letter-spacing:.02em;margin-top:1px}
+nav.main{display:flex;gap:1.4rem}
+nav.main a{color:#cfd8ea;font-size:.95rem;font-weight:500}
+nav.main a:hover{color:#fff}
+.langs{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.langs button{font:inherit;font-weight:600;font-size:.82rem;background:transparent;color:#cfd8ea;border:0;padding:.42rem .62rem;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold-2);color:#1b1402}
+.menu-btn{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% -10%, #24467f 0%, rgba(36,70,127,0) 55%),
+  linear-gradient(165deg,#0f1f3d 0%,#14294f 60%,#0d1c3a 100%);
+  background-color:#0f1f3d;color:#fff}
+.hero .wrap{position:relative;z-index:2;padding:76px 24px 92px}
+.girih{position:absolute;inset:0;z-index:1;opacity:.5;color:#2f5290}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(224,169,60,.14);border:1px solid rgba(224,169,60,.45);color:var(--gold-2);font-weight:600;font-size:.82rem;padding:.4rem .8rem;border-radius:100px;letter-spacing:.02em}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);max-width:17ch;margin:1.1rem 0 1.1rem}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p.lead{font-size:1.18rem;color:#d4deef;max-width:54ch;line-height:1.5}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:3.4rem;max-width:760px}
+.stat{background:#13264a;padding:1.1rem 1.2rem}
+.stat b{font-family:"Unbounded";font-size:1.7rem;color:#fff;display:block;line-height:1}
+.stat span{font-size:.86rem;color:#aebbd6}
+
+/* sections */
+section{padding:72px 0}
+.eyebrow{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:.5rem 0 0}
+.sec-head{max-width:60ch;margin-bottom:2.2rem}
+.sec-head p{color:var(--dim);margin-top:.7rem;font-size:1.05rem}
+
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.5rem;position:relative;overflow:hidden}
+.level .n{font-family:"Unbounded";font-size:.9rem;color:var(--gold)}
+.level h3{font-size:1.3rem;margin:.5rem 0 .1rem}
+.level .tag{font-size:.82rem;color:var(--dim)}
+.level p{color:var(--dim);margin-top:.8rem;font-size:.97rem}
+.level .bar{height:5px;border-radius:3px;background:var(--line);margin-top:1.3rem;overflow:hidden}
+.level .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo-2),var(--gold-2))}
+
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.track{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
+.track .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:.9rem}
+.track h3{font-size:1.08rem}
+.track p{color:var(--dim);font-size:.93rem;margin-top:.45rem}
+
+/* catalog */
+.catalog{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:1.6rem;margin-bottom:1.8rem}
+.fgroup{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.fgroup .lbl{font-size:.85rem;color:var(--dim);font-weight:600;margin-right:.3rem}
+.chip{font:inherit;font-size:.9rem;font-weight:500;background:#eef2f8;border:1px solid transparent;color:var(--ink);padding:.4rem .85rem;border-radius:100px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--indigo);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;transition:.15s}
+.course:hover{border-color:#aebfd8;box-shadow:0 8px 24px -16px rgba(18,36,74,.5);transform:translateY(-2px)}
+.course .top{display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem;flex-wrap:wrap}
+.pill{font-size:.74rem;font-weight:600;padding:.22rem .6rem;border-radius:100px}
+.pill.lvl{background:var(--gold-soft);color:#6a4e0c}
+.pill.trk{background:var(--teal-soft);color:var(--teal)}
+.course h3{font-size:1.12rem;line-height:1.25}
+.course p{color:var(--dim);font-size:.93rem;margin-top:.5rem;flex:1}
+.course .foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--dim)}
+.course .foot a{color:var(--indigo-2);font-weight:600}
+.empty{color:var(--dim);padding:2rem 0}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.how .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
+.how .num{font-family:"Unbounded";color:var(--gold);font-size:.9rem}
+.how h3{font-size:1.06rem;margin:.6rem 0 .4rem}
+.how p{color:var(--dim);font-size:.93rem}
+
+/* for whom */
+.whom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.whom .card{border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;background:linear-gradient(180deg,#fff,#f6f9fd)}
+.whom h3{font-size:1.15rem}
+.whom ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--dim)}
+.whom li{margin:.35rem 0}
+
+/* path */
+.path{background:var(--navy);color:#fff}
+.path .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.pstep{padding:1.6rem;border:1px solid rgba(255,255,255,.14);position:relative}
+.pstep:first-child{border-radius:14px 0 0 14px}
+.pstep:last-child{border-radius:0 14px 14px 0}
+.pstep .ph{font-family:"Unbounded";color:var(--gold-2);font-size:.85rem}
+.pstep h3{font-size:1.15rem;margin:.5rem 0}
+.pstep p{color:#b9c6de;font-size:.94rem}
+.path .sec-head p{color:#b9c6de}
+
+/* mentors */
+.mentors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mentor{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;text-align:left}
+.ava{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--indigo-2));color:#fff;display:grid;place-items:center;font-family:"Unbounded";font-size:1.1rem;margin-bottom:.8rem}
+.mentor h3{font-size:1rem}
+.mentor span{color:var(--dim);font-size:.9rem}
+
+/* cta band */
+.band{background:linear-gradient(120deg,var(--indigo),var(--indigo-2));color:#fff;border-radius:20px;padding:3rem;text-align:center}
+.band h2{font-size:clamp(1.6rem,3vw,2.3rem);max-width:20ch;margin:0 auto}
+.band p{color:#d4deef;margin:1rem auto 0;max-width:46ch}
+.band .cta{display:flex;gap:.8rem;justify-content:center;margin-top:1.8rem;flex-wrap:wrap}
+
+footer{background:#0f1f3d;color:#aebbd6;padding:48px 0 60px;margin-top:0}
+footer .cols{display:flex;flex-wrap:wrap;gap:2.5rem;justify-content:space-between}
+footer .mark{margin-bottom:.6rem}
+footer p{font-size:.92rem;max-width:40ch}
+footer .note{margin-top:1.5rem;font-size:.84rem;color:#7e8db0;border-top:1px solid rgba(255,255,255,.1);padding-top:1.2rem}
+
+@media(max-width:960px){
+  .tracks,.how,.mentors{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  nav.main,.band{display:none}
+  .levels,.whom,.path .steps,.grid,.tracks,.how,.mentors{grid-template-columns:1fr}
+  .pstep{border-radius:14px!important;margin-bottom:-1px}
+  section{padding:52px 0}
+  .hero .wrap{padding:52px 24px 64px}
+}
+
+/* course view */
+#courseView{min-height:100vh;background:var(--bg)}
+.cvbar{position:sticky;top:0;z-index:30;background:rgba(15,31,61,.96);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.cvbar .bar{display:flex;align-items:center;gap:1rem;height:64px}
+.cvback{font:inherit;font-weight:600;font-size:.95rem;color:#cfd8ea;background:transparent;border:0;cursor:pointer}
+.cvback:hover{color:#fff}
+.cv-grid{display:grid;grid-template-columns:1fr 340px;gap:30px;padding:36px 24px 72px;align-items:start}
+.cv-head .pills{display:flex;gap:.5rem;margin-bottom:.8rem}
+.cv-head h1{font-size:clamp(1.6rem,3vw,2.2rem);max-width:24ch}
+.cv-head .desc{color:var(--dim);font-size:1.05rem;margin-top:.7rem;max-width:60ch}
+.cv-meta{display:flex;gap:1.6rem;flex-wrap:wrap;margin:1.3rem 0;color:var(--dim);font-size:.92rem}
+.cv-meta b{color:var(--ink)}
+.cv-prog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.4rem}
+.cv-prog .row{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:.5rem}
+.cv-prog .pbar{height:8px;border-radius:5px;background:#e7ecf4;overflow:hidden}
+.cv-prog .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo-2),var(--gold-2))}
+.tabs{display:flex;gap:.3rem;border-bottom:2px solid var(--line);margin:1.6rem 0 1.2rem;overflow-x:auto}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.6rem .85rem;color:var(--dim);cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--indigo);border-color:var(--gold-2)}
+.module{margin-bottom:1.3rem}
+.module h3{font-size:1.02rem;margin-bottom:.6rem}
+.lesson{display:flex;align-items:center;gap:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin-bottom:.5rem}
+.lesson .lic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:#eef2f8;color:var(--indigo);font-weight:700}
+.lesson.done .lic{background:var(--teal-soft);color:var(--teal)}
+.lesson.cur{border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-2)}
+.lesson .lt{flex:1}.lesson .lt b{font-weight:600;font-size:.96rem}.lesson .lt span{display:block;color:var(--dim);font-size:.82rem}
+.lesson .ls{font-size:.82rem;color:var(--dim);white-space:nowrap}
+.sample{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;margin-top:1rem}
+.sample h3{font-size:1.2rem}
+.sample p{color:var(--ink);margin-top:.7rem}
+.tip{display:flex;gap:.6rem;background:var(--teal-soft);border-radius:10px;padding:.9rem 1rem;margin:1.1rem 0;color:#0b4f49;font-size:.95rem}
+.sample .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+.cv-aside>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem;margin-bottom:16px}
+.cv-aside h3{font-size:1.02rem;margin-bottom:.7rem}
+.cv-aside ul{margin:0;padding-left:1.1rem;color:var(--dim)}.cv-aside li{margin:.35rem 0}
+.tutor .chat{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.8rem}
+.bub{padding:.6rem .8rem;border-radius:12px;font-size:.9rem;max-width:92%;line-height:1.4}
+.bub.u{align-self:flex-end;background:var(--indigo);color:#fff;border-bottom-right-radius:3px}
+.bub.a{align-self:flex-start;background:#eef2f8;border-bottom-left-radius:3px}
+.tutor .ask{display:flex;gap:.5rem}.tutor .ask input{flex:1;border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;font:inherit;min-width:0}
+.cert{text-align:center}.cert .ic{font-size:1.7rem}
+.lesson{cursor:pointer}
+.lesson.sel{border-color:var(--indigo-2);box-shadow:0 0 0 1px var(--indigo-2)}
+.quiz .q{margin:0 0 1.1rem}
+.quiz .q>b{display:block;font-size:1rem;margin-bottom:.5rem}
+.quiz .opt{display:flex;align-items:flex-start;gap:.6rem;border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;margin-bottom:.4rem;cursor:pointer;font-size:.95rem}
+.quiz .opt:hover{background:#f4f7fc}
+.quiz .opt input{margin-top:.2rem}
+.quiz .opt.ok{border-color:var(--teal);background:var(--teal-soft)}
+.quiz .opt.bad{border-color:var(--rose);background:#fbe9ee}
+.quiz .res{border-radius:10px;padding:.9rem 1rem;margin:.6rem 0;font-weight:600}
+.quiz .res.pass{background:var(--teal-soft);color:#0b4f49}
+.quiz .res.failr{background:#fbe9ee;color:var(--rose)}
+.lab .data{background:#0d1c38;color:#d7e3f7;border-radius:10px;padding:1rem;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.85rem;line-height:1.5;white-space:pre-wrap;overflow-x:auto;margin:.8rem 0}
+.lab .label{font-weight:600;font-size:.9rem;color:var(--dim);margin-bottom:.3rem}
+.lab .flagrow{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.lab .flagrow input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem;font:inherit;font-family:ui-monospace,monospace}
+.lab .hintbtn{background:none;border:0;color:var(--indigo-2);font:inherit;font-weight:600;cursor:pointer;padding:.3rem 0}
+.lab .hinttext{background:var(--gold-soft);color:#6a4e0c;border-radius:8px;padding:.6rem .8rem;margin-top:.5rem;font-size:.9rem}
+@media(max-width:860px){.cv-grid{grid-template-columns:1fr}}
+
+/* auth area in header */
+.auth-area{display:flex;align-items:center;gap:.7rem}
+.auth-area .uname{color:#cfd8ea;font-size:.92rem;font-weight:600;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-sm{padding:.5rem .95rem;font-size:.9rem}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(9,17,34,.55);backdrop-filter:blur(3px);padding:20px}
+.modal[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:18px;max-width:420px;width:100%;padding:1.8rem;box-shadow:0 30px 80px -30px rgba(10,20,44,.6)}
+.sheet h2{font-size:1.35rem;color:var(--indigo)}
+.sheet .sub{color:var(--dim);font-size:.93rem;margin-top:.3rem}
+.authtabs{display:flex;gap:.3rem;margin:1.2rem 0 1rem;border-bottom:2px solid var(--line)}
+.authtabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.5rem .3rem;margin-right:1rem;color:var(--dim);cursor:pointer}
+.authtabs button[aria-pressed=true]{color:var(--indigo);border-color:var(--gold-2)}
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:.84rem;color:var(--dim);font-weight:600;margin-bottom:.3rem}
+.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font:inherit;background:#fafcff}
+.field input:focus{border-color:var(--indigo-2);outline:none}
+.sheet .err{color:var(--rose);font-size:.88rem;margin:.2rem 0 .6rem;min-height:1.1em}
+.sheet .full{width:100%;justify-content:center;margin-top:.3rem}
+.sheet .x{float:right;background:none;border:0;font-size:1.3rem;color:var(--dim);cursor:pointer;line-height:1}
+.roleseg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.roleopt{font:inherit;font-weight:600;font-size:.9rem;background:#eef2f8;border:1.5px solid transparent;color:var(--ink);padding:.55rem;border-radius:10px;cursor:pointer}
+.roleopt[aria-pressed=true]{background:#eaf1ff;border-color:var(--indigo-2);color:var(--indigo)}
+
+/* teacher panel */
+#teachView{min-height:100vh;background:var(--bg)}
+.teach-wrap{max-width:var(--maxw);margin:0 auto;padding:36px 24px 72px;display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.tcard h2{font-size:1.15rem;color:var(--indigo)}
+.tcard .hint{color:var(--dim);font-size:.9rem;margin:.3rem 0 1rem}
+.tcard .field{margin-bottom:.7rem}
+.tcard input,.tcard select,.tcard textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:.55rem .7rem;font:inherit;background:#fafcff}
+.tcard textarea{resize:vertical;min-height:52px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tc-ok{color:var(--teal);font-size:.88rem;min-height:1.1em;margin-top:.2rem}
+.tc-err{color:var(--rose);font-size:.88rem;min-height:1.1em;margin-top:.2rem}
+.tlist .titem{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:14px}
+.tlist .titem .th{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.tlist .titem h3{font-size:1.05rem;margin-left:.2rem}
+.tlist .lrow{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--dim);padding:.3rem 0;border-top:1px dashed var(--line)}
+.tlist .addl{display:grid;grid-template-columns:120px 90px 1fr auto;gap:.5rem;margin-top:.8rem}
+.tlist .addl input,.tlist .addl select{border:1px solid var(--line);border-radius:8px;padding:.45rem .55rem;font:inherit;background:#fafcff;min-width:0}
+@media(max-width:860px){.teach-wrap{grid-template-columns:1fr}.tlist .addl{grid-template-columns:1fr 1fr}}
+.grp{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;margin-bottom:.6rem}
+.grp .gname{font-weight:600}
+.grp .code{font-family:ui-monospace,monospace;background:#eef2f8;border-radius:7px;padding:.2rem .5rem;font-size:.86rem;color:var(--indigo)}
+.grp .gm{color:var(--dim);font-size:.86rem}
+.grp .sp{margin-left:auto;display:flex;gap:.4rem}
+.gtable{width:100%;border-collapse:collapse;font-size:.92rem}
+.gtable th,.gtable td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+.gtable th{color:var(--dim);font-weight:600;font-size:.82rem}
+.gtable td.num{text-align:center;font-weight:600}
+.gtable tr:first-child td .rankmedal{margin-right:.3rem}
+.joincard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;margin-top:1.6rem}
+.joincard h3{font-size:1.05rem;margin-bottom:.3rem}
+.joincard .jrow{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.joincard .jrow input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:.55rem .75rem;font:inherit;font-family:ui-monospace,monospace}
+.joincard .glist{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.joincard .gchip{background:#eef2f8;border-radius:100px;padding:.35rem .8rem;font-size:.88rem;color:var(--ink)}
+.sheet.wide{max-width:640px}
+
+/* пути-профессии */
+.pathcards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pathcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;cursor:pointer;transition:.15s}
+.pathcard:hover{border-color:#aebfd8;box-shadow:0 10px 28px -18px rgba(18,36,74,.55);transform:translateY(-2px)}
+.pathcard .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:.9rem}
+.pathcard h3{font-size:1.2rem}
+.pathcard p{color:var(--dim);font-size:.95rem;margin-top:.45rem;flex:1}
+.pathcard .pm{display:flex;align-items:center;justify-content:space-between;margin-top:1.1rem;font-size:.86rem;color:var(--dim)}
+.pathcard .pbar{height:7px;border-radius:4px;background:#e7ecf4;overflow:hidden;margin-top:.9rem}
+.pathcard .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo-2),var(--gold-2))}
+#pathView{min-height:100vh;background:var(--bg)}
+#pathView .pbar{height:9px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+#pathView .pbar i{display:block;height:100%;background:linear-gradient(90deg,#2d5aa8,var(--gold-2))}
+.pathsteps{display:flex;flex-direction:column;gap:12px}
+.pstepc{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;cursor:pointer;transition:.15s}
+.pstepc:hover{border-color:#aebfd8;transform:translateY(-1px)}
+.pstepc .num{width:34px;height:34px;flex:none;border-radius:9px;background:#eef2f8;color:var(--indigo);display:grid;place-items:center;font-family:"Unbounded";font-weight:700}
+.pstepc.done .num{background:var(--teal-soft);color:var(--teal)}
+.pstepc .pc{flex:1}.pstepc .pc b{font-size:1.02rem}.pstepc .pc .mini{height:6px;border-radius:4px;background:#e7ecf4;overflow:hidden;margin-top:.5rem;max-width:280px}
+.pstepc .pc .mini i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo-2),var(--gold-2))}
+.pstepc .go{color:var(--indigo-2);font-weight:600;font-size:.9rem;white-space:nowrap}
+@media(max-width:720px){.pathcards{grid-template-columns:1fr}}
+
+/* геймификация */
+.rankchip{display:inline-flex;align-items:center;gap:.4rem;background:rgba(224,169,60,.16);border:1px solid rgba(224,169,60,.45);color:var(--gold-2);font-weight:700;font-size:.9rem;padding:.3rem .8rem;border-radius:100px;margin-top:.8rem}
+.streakchip{display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:.9rem;padding:.3rem .8rem;border-radius:100px;margin:.8rem 0 0 .5rem}
+.achgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ach{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem .8rem;text-align:center;opacity:.45;filter:grayscale(1);transition:.15s}
+.ach.on{opacity:1;filter:none;border-color:var(--gold-2);box-shadow:0 6px 18px -12px rgba(192,138,36,.6)}
+.ach .em{font-size:1.7rem;line-height:1}
+.ach .nm{font-size:.8rem;color:var(--ink);margin-top:.4rem;font-weight:600}
+.lbtable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lbtable th,.lbtable td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.lbtable th{color:var(--dim);font-weight:600;font-size:.82rem}
+.lbtable td.num{text-align:center;font-weight:700;width:48px}
+.lbtable td.pts{text-align:right;font-weight:700;color:var(--indigo)}
+.lbtable tr.meRow{background:var(--gold-soft)}
+@media(max-width:720px){.achgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* dashboard */
+#dashView{min-height:100vh;background:var(--bg)}
+.dash-hero{background:linear-gradient(165deg,#0f1f3d,#14294f);color:#fff;padding:40px 0 48px}
+.dash-hero h1{font-size:clamp(1.5rem,3vw,2.1rem)}
+.dash-hero .muted{color:#b9c6de;margin-top:.4rem}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:1.8rem;max-width:720px}
+.dash-stats .stat{background:#13264a}
+.dash-courses{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:1.6rem}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;cursor:pointer;transition:.15s}
+.dcard:hover{border-color:#aebfd8;box-shadow:0 8px 24px -16px rgba(18,36,74,.5);transform:translateY(-2px)}
+.dcard .top{display:flex;gap:.5rem;margin-bottom:.7rem}
+.dcard h3{font-size:1.05rem;line-height:1.25}
+.dcard .pbar{height:8px;border-radius:5px;background:#e7ecf4;overflow:hidden;margin-top:.9rem}
+.dcard .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--indigo-2),var(--gold-2))}
+.dcard .meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--dim);margin-top:.5rem}
+@media(max-width:720px){.dash-stats,.dash-courses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog" style="position:absolute;left:-999px">К каталогу</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <span class="mark">AMN<b>I</b>YAT</span>
+    </a>
+    <nav class="main">
+      <a href="#catalog" data-i="nav_courses"></a>
+      <a href="#how" data-i="nav_how"></a>
+      <a href="#whom" data-i="nav_whom"></a>
+      <a href="#path" data-i="nav_path"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Язык / Забон / Тил">
+      <button data-lang="tj" onclick="setLang('tj')">ТҶ</button>
+      <button data-lang="ru" onclick="setLang('ru')">РУ</button>
+      <button data-lang="uz" onclick="setLang('uz')">ЎЗ</button>
+    </div>
+    <span class="auth-area" id="authArea"></span>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <svg class="girih" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 600">
+    <defs>
+      <pattern id="g" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+        <g fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M60 2 L118 60 L60 118 L2 60 Z"/>
+          <path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+          <path d="M60 -58 L118 0 M60 178 L118 120 M-58 60 L0 118 M178 60 L120 118"/>
+          <circle cx="60" cy="60" r="7" fill="currentColor" stroke="none" opacity=".7"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="800" height="600" fill="url(#g)"/>
+  </svg>
+  <div class="wrap">
+    <span class="badge" data-i="hero_badge"></span>
+    <h1 data-i="hero_h1"></h1>
+    <p class="lead" data-i="hero_lead"></p>
+    <div class="cta">
+      <button class="btn btn-gold" data-i="hero_cta1"></button>
+      <a class="btn btn-ghost" href="#catalog" data-i="hero_cta2"></a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>40+</b><span data-i="stat_courses"></span></div>
+      <div class="stat"><b>1200+</b><span data-i="stat_students"></span></div>
+      <div class="stat"><b>60+</b><span data-i="stat_labs"></span></div>
+      <div class="stat"><b>120+</b><span data-i="stat_ctf"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" id="pathsEyebrow"></span>
+      <h2 class="h2" id="pathsTitle"></h2>
+      <p id="pathsSub"></p>
+    </div>
+    <div class="pathcards" id="pathCards"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="lvl_eyebrow"></span>
+      <h2 class="h2" data-i="lvl_title"></h2>
+      <p data-i="lvl_sub"></p>
+    </div>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="trk_eyebrow"></span>
+      <h2 class="h2" data-i="trk_title"></h2>
+    </div>
+    <div class="tracks" id="tracks"></div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="cat_eyebrow"></span>
+      <h2 class="h2" data-i="cat_title"></h2>
+      <p data-i="cat_sub"></p>
+    </div>
+    <div class="filters">
+      <div class="fgroup"><span class="lbl" data-i="f_level"></span><div id="fLevel"></div></div>
+      <div class="fgroup"><span class="lbl" data-i="f_track"></span><div id="fTrack"></div></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-i="cat_empty"></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="how_eyebrow"></span>
+      <h2 class="h2" data-i="how_title"></h2>
+    </div>
+    <div class="how" id="how4"></div>
+  </div>
+</section>
+
+<section id="whom" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="whom_eyebrow"></span>
+      <h2 class="h2" data-i="whom_title"></h2>
+    </div>
+    <div class="whom" id="whom3"></div>
+  </div>
+</section>
+
+<section class="path" id="path">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:var(--gold-2)" data-i="path_eyebrow"></span>
+      <h2 class="h2" data-i="path_title"></h2>
+      <p data-i="path_sub"></p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="men_eyebrow"></span>
+      <h2 class="h2" data-i="men_title"></h2>
+      <p data-i="men_sub"></p>
+    </div>
+    <div class="mentors" id="mentors"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <h2 data-i="band_title"></h2>
+      <p data-i="band_sub"></p>
+      <div class="cta">
+        <button class="btn btn-gold" data-i="band_cta1"></button>
+        <button class="btn btn-ghost" data-i="band_cta2"></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="pathView" hidden>
+  <div class="cvbar"><div class="wrap bar">
+    <button class="cvback" id="pathBack" onclick="closePath()"></button>
+    <span class="mark" style="margin-left:auto;font-size:1.1rem">AMN<b>I</b>YAT</span>
+    <div class="langs" role="group" aria-label="Язык">
+      <button data-lang="tj" onclick="setLang('tj')">ТҶ</button>
+      <button data-lang="ru" onclick="setLang('ru')">РУ</button>
+      <button data-lang="uz" onclick="setLang('uz')">ЎЗ</button>
+    </div>
+  </div></div>
+  <div class="dash-hero"><div class="wrap">
+    <h1 id="pathTitle"></h1><p class="muted" id="pathDesc"></p>
+    <div class="pbar" style="max-width:440px;margin-top:1.2rem"><i id="pathBar" style="width:0%"></i></div>
+    <p class="muted" id="pathProg" style="margin-top:.5rem"></p>
+  </div></div>
+  <div class="wrap" style="padding:36px 24px 72px"><div class="pathsteps" id="pathSteps"></div></div>
+</div>
+
+<div id="dashView" hidden>
+  <div class="cvbar"><div class="wrap bar">
+    <button class="cvback" id="dashBack" onclick="closeDash()"></button>
+    <span class="mark" style="margin-left:auto;font-size:1.1rem">AMN<b>I</b>YAT</span>
+    <div class="langs" role="group" aria-label="Язык">
+      <button data-lang="tj" onclick="setLang('tj')">ТҶ</button>
+      <button data-lang="ru" onclick="setLang('ru')">РУ</button>
+      <button data-lang="uz" onclick="setLang('uz')">ЎЗ</button>
+    </div>
+  </div></div>
+  <div class="dash-hero"><div class="wrap">
+    <h1 id="dashHello"></h1>
+    <p class="muted" id="dashMuted"></p>
+    <div><span class="rankchip" id="dashRank"></span><span class="streakchip" id="dashStreak" hidden></span></div>
+    <div class="dash-stats" id="dashStats"></div>
+  </div></div>
+  <div class="wrap" style="padding:36px 24px 72px">
+    <div class="sec-head"><h2 class="h2" id="dashCoursesTitle"></h2></div>
+    <div class="dash-courses" id="dashCourses"></div>
+    <div class="sec-head" style="margin-top:2.2rem"><h2 class="h2" id="achTitle"></h2></div>
+    <div class="achgrid" id="achGrid"></div>
+    <div class="sec-head" style="margin-top:2.2rem"><h2 class="h2" id="lbTitle"></h2></div>
+    <div id="lbBox"></div>
+    <div class="joincard">
+      <h3 id="joinTitle"></h3>
+      <div class="jrow">
+        <input id="joinCode" placeholder="AMN-…" autocomplete="off">
+        <button class="btn btn-gold" id="joinBtn"></button>
+      </div>
+      <div class="tc-err" id="joinErr" style="margin-top:.3rem"></div>
+      <div class="glist" id="myGroups"></div>
+    </div>
+  </div>
+</div>
+
+<div id="teachView" hidden>
+  <div class="cvbar"><div class="wrap bar">
+    <button class="cvback" id="teachBack" onclick="closeTeach()"></button>
+    <span class="mark" style="margin-left:auto;font-size:1.1rem">AMN<b>I</b>YAT</span>
+    <div class="langs" role="group" aria-label="Язык">
+      <button data-lang="tj" onclick="setLang('tj')">ТҶ</button>
+      <button data-lang="ru" onclick="setLang('ru')">РУ</button>
+      <button data-lang="uz" onclick="setLang('uz')">ЎЗ</button>
+    </div>
+  </div></div>
+  <div class="dash-hero"><div class="wrap">
+    <h1 id="teachTitle"></h1><p class="muted" id="teachSub"></p>
+  </div></div>
+  <div class="teach-wrap">
+    <div>
+    <div class="tcard">
+      <h2 id="tcNew"></h2><p class="hint" id="tcHint"></p>
+      <form id="courseForm" onsubmit="return createCourse(event)">
+        <div class="field"><label id="tlTitle"></label><input id="ncTitle" required></div>
+        <div class="field"><label id="tlDesc"></label><textarea id="ncDesc"></textarea></div>
+        <div class="field"><label id="tlSlug"></label><input id="ncSlug" placeholder="my-course"></div>
+        <div class="row2">
+          <div class="field"><label id="tlTrack"></label><select id="ncTrack"></select></div>
+          <div class="field"><label id="tlLevel"></label>
+            <select id="ncLevel"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+        </div>
+        <div class="field"><label id="tlHours"></label><input id="ncHours" type="number" min="1" value="10"></div>
+        <div class="tc-err" id="ncErr"></div><div class="tc-ok" id="ncOk"></div>
+        <button class="btn btn-gold full" id="ncCreate" type="submit"></button>
+      </form>
+    </div>
+    <div class="tcard" style="margin-top:16px">
+      <h2 id="gTitle"></h2>
+      <form id="groupForm" onsubmit="return createGroup(event)">
+        <div class="field"><label id="gNameL"></label><input id="ngName" required></div>
+        <div class="tc-err" id="ngErr"></div>
+        <button class="btn btn-gold full" id="ngCreate" type="submit"></button>
+      </form>
+      <div id="groupList" style="margin-top:1rem"></div>
+    </div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:1rem"><h2 class="h2" id="tcMy"></h2></div>
+      <div class="tlist" id="teachList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="groupModal" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true">
+    <button class="x" onclick="closeGroup()" aria-label="×">×</button>
+    <h2 id="gmName"></h2>
+    <p class="sub"><span id="gmCodeLabel"></span>: <b id="gmCode" style="font-family:ui-monospace,monospace"></b></p>
+    <div id="gmBody" style="margin-top:1rem"></div>
+  </div>
+</div>
+
+<div class="modal" id="authModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="x" onclick="closeAuth()" aria-label="×">×</button>
+    <h2 id="authTitle"></h2>
+    <p class="sub" id="authSub"></p>
+    <div class="authtabs">
+      <button id="tabLogin" aria-pressed="true" onclick="authMode('login')"></button>
+      <button id="tabReg" aria-pressed="false" onclick="authMode('reg')"></button>
+    </div>
+    <form id="authForm" onsubmit="return submitAuth(event)">
+      <div class="field" id="fRole"><label id="lRole"></label>
+        <div class="roleseg">
+          <button type="button" class="roleopt" id="roleStudent" aria-pressed="true" onclick="pickRole('student')"></button>
+          <button type="button" class="roleopt" id="roleTeacher" aria-pressed="false" onclick="pickRole('teacher')"></button>
+        </div>
+      </div>
+      <div class="field" id="fName"><label id="lName"></label><input id="aName" autocomplete="name"></div>
+      <div class="field"><label id="lEmail"></label><input id="aEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label id="lPass"></label><input id="aPass" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="authErr"></div>
+      <button class="btn btn-gold full" id="authSubmit" type="submit"></button>
+    </form>
+  </div>
+</div>
+
+<div id="courseView" hidden>
+  <div class="cvbar"><div class="wrap bar">
+    <button class="cvback" id="cvBack" onclick="closeCourse()"></button>
+    <span class="mark" style="margin-left:auto;font-size:1.1rem">AMN<b>I</b>YAT</span>
+    <div class="langs" role="group" aria-label="Язык">
+      <button data-lang="tj" onclick="setLang('tj')">ТҶ</button>
+      <button data-lang="ru" onclick="setLang('ru')">РУ</button>
+      <button data-lang="uz" onclick="setLang('uz')">ЎЗ</button>
+    </div>
+  </div></div>
+  <div class="wrap cv-grid">
+    <main>
+      <div class="cv-head" id="cvHead"></div>
+      <div class="cv-prog" id="cvProg"></div>
+      <div class="tabs" id="cvTabs"></div>
+      <div id="cvBody"></div>
+    </main>
+    <aside class="cv-aside" id="cvAside"></aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <div class="mark">AMN<b style="color:var(--gold-2)">I</b>YAT</div>
+      <p data-i="foot_about"></p>
+    </div>
+    <div style="max-width:30ch">
+      <p data-i="foot_contact"></p>
+    </div>
+  </div>
+  <div class="wrap"><p class="note" data-i="foot_note"></p></div>
+</footer>
+
+<script>
+const ICONS={
+  shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5Z"/></svg>',
+  eye:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  alert:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>',
+  code:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
+};
+const TRK_COLOR={basics:'#2d5aa8',defense:'#0e6a62',response:'#9b2440',dev:'#c08a24'};
+const TRK_ICON={basics:'shield',defense:'eye',response:'alert',dev:'code'};
+
+// ---- API ----
+async function jget(u){try{const r=await fetch(u,{credentials:'same-origin'});return r.ok?await r.json():null}catch(e){return null}}
+async function jpost(u,b){try{const r=await fetch(u,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):null});const d=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,data:d}}catch(e){return{ok:false,status:0,data:{}}}}
+const API={
+  courses:()=>jget('/api/courses'),
+  course:s=>jget('/api/courses/'+s),
+  me:()=>jget('/api/me'),
+  myCourses:()=>jget('/api/me/courses'),
+  login:(email,password)=>jpost('/api/login',{email,password}),
+  register:(name,email,password,l,role)=>jpost('/api/register',{name,email,password,lang:l,role}),
+  logout:()=>jpost('/api/logout'),
+  mark:lesson_id=>jpost('/api/progress',{lesson_id}),
+  teacherCourses:()=>jget('/api/teacher/courses'),
+  createCourse:body=>jpost('/api/courses',body),
+  addLesson:(slug,body)=>jpost('/api/courses/'+slug+'/lessons',body),
+  tutor:body=>jpost('/api/tutor',body),
+  getQuiz:lid=>jget('/api/lessons/'+lid+'/quiz'),
+  submitQuiz:(lid,answers)=>jpost('/api/lessons/'+lid+'/quiz',{answers}),
+  getLab:lid=>jget('/api/lessons/'+lid+'/lab'),
+  submitLab:(lid,flag)=>jpost('/api/lessons/'+lid+'/lab',{flag}),
+  groupCreate:name=>jpost('/api/groups',{name}),
+  groups:()=>jget('/api/groups'),
+  groupStats:gid=>jget('/api/groups/'+gid),
+  groupJoin:code=>jpost('/api/groups/join',{code}),
+  myGroups:()=>jget('/api/me/groups'),
+  paths:()=>jget('/api/paths'),
+  achievements:()=>jget('/api/me/achievements'),
+  leaderboard:()=>jget('/api/leaderboard')
+};
+let COURSES=[], ME=null, selRole='student', tutorLog=[], selLesson=null, quizCache={}, labCache={}, PATHS_DATA=[], curPath=null, activeLessonId=null;
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function pickRole(r){selRole=r;applyAuthLabels()}
+function mapCourse(x){const o={id:x.id,slug:x.slug,t:x.track,l:x.level,h:x.hours,lessons_count:x.lessons_count};['tj','ru','uz'].forEach(lg=>o[lg]=[x.title[lg],x.desc[lg]]);return o}
+
+// ---- строки интерфейса (вход/кабинет) ----
+const T={
+ tj:{signin:'Ворид шудан',signup:'Бақайдгирӣ',cabinet:'Кабинет',logout:'Баромад',
+   a_title_login:'Ворид шавед',a_title_reg:'Ҳисоб созед',a_sub:'Барои пайгирии пешрафт ва нигоҳ доштани натиҷа.',
+   f_name:'Ном',f_email:'Почтаи электронӣ',f_pass:'Гузарвожа',
+   err_cred:'Почта ё гузарвожа нодуруст.',err_dup:'Ин почта аллакай сабт шудааст.',err_net:'Хатои шабака. Боз кӯшиш кунед.',err_short:'Гузарвожа: камаш 8 аломат, ҳарф ва рақам.',err_rate:'Кӯшишҳо хеле зиёданд. Каме сабр кунед.',
+   d_hello:'Салом, ',d_muted:'Пешрафти омӯзиши шумо.',d_stat_done:'Дарсҳои гузашта',d_stat_courses:'Курсҳои фаъол',d_stat_pct:'Пешрафти умумӣ',
+   d_courses:'Курсҳои ман',d_start:'Оғоз',d_cont:'Идома',d_of:'аз'},
+ ru:{signin:'Войти',signup:'Регистрация',cabinet:'Кабинет',logout:'Выйти',
+   a_title_login:'Вход',a_title_reg:'Создать аккаунт',a_sub:'Чтобы отслеживать прогресс и сохранять результаты.',
+   f_name:'Имя',f_email:'Электронная почта',f_pass:'Пароль',
+   err_cred:'Неверная почта или пароль.',err_dup:'Эта почта уже зарегистрирована.',err_net:'Ошибка сети. Попробуйте ещё раз.',err_short:'Пароль: минимум 8 символов, буквы и цифры.',err_rate:'Слишком много попыток. Подождите немного.',
+   d_hello:'Привет, ',d_muted:'Ваш прогресс обучения.',d_stat_done:'Пройдено уроков',d_stat_courses:'Активные курсы',d_stat_pct:'Общий прогресс',
+   d_courses:'Мои курсы',d_start:'Начать',d_cont:'Продолжить',d_of:'из'},
+ uz:{signin:'Кириш',signup:'Рўйхатдан ўтиш',cabinet:'Кабинет',logout:'Чиқиш',
+   a_title_login:'Кириш',a_title_reg:'Ҳисоб яратиш',a_sub:'Тараққиётни кузатиб, натижаларни сақлаш учун.',
+   f_name:'Исм',f_email:'Электрон почта',f_pass:'Парол',
+   err_cred:'Почта ёки парол нотўғри.',err_dup:'Бу почта аллақачон рўйхатдан ўтган.',err_net:'Тармоқ хатоси. Қайта уриниб кўринг.',err_short:'Парол: камида 8 белги, ҳарф ва рақам.',err_rate:'Уринишлар кўп. Бироз кутинг.',
+   d_hello:'Салом, ',d_muted:'Ўқиш тараққиётингиз.',d_stat_done:'Ўтилган дарслар',d_stat_courses:'Фаол курслар',d_stat_pct:'Умумий тараққиёт',
+   d_courses:'Менинг курсларим',d_start:'Бошлаш',d_cont:'Давом',d_of:'дан'}
+};
+// доп. строки: роль, панель преподавателя, тьютор
+const TT={
+ ru:{role_q:'Я —',role_student:'Студент',role_teacher:'Преподаватель',teach:'Преподавание',
+   t_title:'Панель преподавателя',t_sub:'Создавайте курсы и уроки — они сразу появятся в каталоге.',
+   t_new:'Новый курс',t_slug:'Короткий код (латиницей)',t_track:'Направление',t_level:'Уровень',
+   t_hours:'Часы',t_ctitle:'Название',t_cdesc:'Описание',t_create:'Создать курс',
+   t_my:'Мои курсы',t_empty:'Пока нет курсов. Создайте первый.',
+   t_lessons:'уроков',t_addl:'Добавить урок',t_ltype:'Тип',t_lmin:'Минуты',t_ltitle:'Название урока',t_add:'Добавить',
+   tu_think:'Думаю…',tu_err:'Не удалось получить ответ. Попробуйте ещё раз.',tu_model:'ответ модели',tu_demo:'демо-ответ'},
+ tj:{role_q:'Ман —',role_student:'Донишҷӯ',role_teacher:'Устод',teach:'Таълимдиҳӣ',
+   t_title:'Панели устод',t_sub:'Курсҳо ва дарсҳо созед — онҳо фавран дар феҳрист пайдо мешаванд.',
+   t_new:'Курси нав',t_slug:'Коди кӯтоҳ (лотинӣ)',t_track:'Самт',t_level:'Сатҳ',
+   t_hours:'Соат',t_ctitle:'Номи курс',t_cdesc:'Тавсиф',t_create:'Сохтани курс',
+   t_my:'Курсҳои ман',t_empty:'Ҳоло курс нест. Аввалинро созед.',
+   t_lessons:'дарс',t_addl:'Илова кардани дарс',t_ltype:'Навъ',t_lmin:'Дақиқа',t_ltitle:'Номи дарс',t_add:'Илова',
+   tu_think:'Фикр мекунам…',tu_err:'Ҷавоб гирифта нашуд. Боз кӯшиш кунед.',tu_model:'ҷавоби модел',tu_demo:'ҷавоби намоишӣ'},
+ uz:{role_q:'Мен —',role_student:'Талаба',role_teacher:'Ўқитувчи',teach:'Ўқитиш',
+   t_title:'Ўқитувчи панели',t_sub:'Курс ва дарслар яратинг — улар дарҳол рўйхатда пайдо бўлади.',
+   t_new:'Янги курс',t_slug:'Қисқа код (лотинча)',t_track:'Йўналиш',t_level:'Даража',
+   t_hours:'Соат',t_ctitle:'Курс номи',t_cdesc:'Тавсиф',t_create:'Курс яратиш',
+   t_my:'Менинг курсларим',t_empty:'Ҳозирча курс йўқ. Биринчисини яратинг.',
+   t_lessons:'дарс',t_addl:'Дарс қўшиш',t_ltype:'Тури',t_lmin:'Дақиқа',t_ltitle:'Дарс номи',t_add:'Қўшиш',
+   tu_think:'Ўйлаяпман…',tu_err:'Жавоб олинмади. Қайта уриниб кўринг.',tu_model:'модель жавоби',tu_demo:'намойиш жавоби'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],TT[k]));
+// строки квиза
+const QZ={
+ ru:{q_start:'Пройти тест',q_check:'Проверить',q_retry:'Пройти заново',q_pass:'Зачёт! Урок пройден',
+   q_fail:'Нужно набрать не меньше',q_login:'Войдите, чтобы результат сохранился в прогрессе',
+   q_result:'Результат',q_correct:'верно'},
+ tj:{q_start:'Супоридани тест',q_check:'Санҷидан',q_retry:'Аз нав супоридан',q_pass:'Қабул шуд! Дарс гузашт',
+   q_fail:'Бояд на камтар аз',q_login:'Ворид шавед, то натиҷа дар пешрафт сабт шавад',
+   q_result:'Натиҷа',q_correct:'дуруст'},
+ uz:{q_start:'Тест топшириш',q_check:'Текшириш',q_retry:'Қайта топшириш',q_pass:'Қабул! Дарс ўтилди',
+   q_fail:'Камида олиш керак',q_login:'Натижа сақланиши учун киринг',
+   q_result:'Натижа',q_correct:'тўғри'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],QZ[k]));
+// строки лаборатории/CTF и очков
+const LB={
+ ru:{l_data:'Данные для анализа',l_flag:'Введите флаг (AMNIYAT{...})',l_submit:'Отправить флаг',
+   l_hint:'Показать подсказку',l_ok:'Верно! Задание решено',l_wrong:'Неверный флаг — попробуйте ещё',d_points:'Баллы'},
+ tj:{l_data:'Маълумот барои таҳлил',l_flag:'Флагро ворид кунед (AMNIYAT{...})',l_submit:'Фиристодани флаг',
+   l_hint:'Нишон додани ишора',l_ok:'Дуруст! Супориш ҳал шуд',l_wrong:'Флаг нодуруст — боз кӯшиш кунед',d_points:'Холҳо'},
+ uz:{l_data:'Таҳлил учун маълумот',l_flag:'Флагни киритинг (AMNIYAT{...})',l_submit:'Флаг юбориш',
+   l_hint:'Ёрдам кўрсатиш',l_ok:'Тўғри! Топшириқ ҳал қилинди',l_wrong:'Флаг нотўғри — қайта уриниб кўринг',d_points:'Балл'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],LB[k]));
+// сертификат
+const CE={ru:{cert_get:'Получить сертификат',cert_badge:'Сертификат'},
+ tj:{cert_get:'Гирифтани шаҳодатнома',cert_badge:'Шаҳодатнома'},
+ uz:{cert_get:'Сертификат олиш',cert_badge:'Сертификат'}};
+Object.keys(T).forEach(k=>Object.assign(T[k],CE[k]));
+// группы/классы
+const GR={
+ ru:{g_title:'Группы / классы',g_name:'Название группы',g_create:'Создать группу',g_code:'Код',
+   g_members:'студентов',g_view:'Статистика',g_empty:'Групп пока нет. Создайте первую.',g_copy:'Копировать',g_copied:'Скопировано',
+   g_student:'Студент',g_done:'Уроков',g_points:'Баллы',g_completed:'Курсов пройдено',g_noone:'Пока никто не вступил — поделитесь кодом.',
+   g_join_t:'Присоединиться к группе',g_join_ph:'Код группы (AMN-…)',g_join:'Вступить',g_my:'Мои группы',g_notfound:'Группа с таким кодом не найдена',g_teacher:'Преподаватель'},
+ tj:{g_title:'Гурӯҳҳо / синфҳо',g_name:'Номи гурӯҳ',g_create:'Сохтани гурӯҳ',g_code:'Код',
+   g_members:'донишҷӯ',g_view:'Омор',g_empty:'Ҳоло гурӯҳ нест. Аввалинро созед.',g_copy:'Нусха',g_copied:'Нусха шуд',
+   g_student:'Донишҷӯ',g_done:'Дарс',g_points:'Холҳо',g_completed:'Курс гузашт',g_noone:'Ҳоло касе ворид нашуд — кодро мубодила кунед.',
+   g_join_t:'Ҳамроҳ шудан ба гурӯҳ',g_join_ph:'Коди гурӯҳ (AMN-…)',g_join:'Ворид шудан',g_my:'Гурӯҳҳои ман',g_notfound:'Гурӯҳ бо ин код ёфт нашуд',g_teacher:'Устод'},
+ uz:{g_title:'Гуруҳлар / синфлар',g_name:'Гуруҳ номи',g_create:'Гуруҳ яратиш',g_code:'Код',
+   g_members:'талаба',g_view:'Статистика',g_empty:'Ҳозирча гуруҳ йўқ. Биринчисини яратинг.',g_copy:'Нусха',g_copied:'Нусха олинди',
+   g_student:'Талаба',g_done:'Дарс',g_points:'Балл',g_completed:'Курс тугатди',g_noone:'Ҳозирча ҳеч ким қўшилмади — кодни улашинг.',
+   g_join_t:'Гуруҳга қўшилиш',g_join_ph:'Гуруҳ коди (AMN-…)',g_join:'Қўшилиш',g_my:'Менинг гуруҳларим',g_notfound:'Бундай кодли гуруҳ топилмади',g_teacher:'Ўқитувчи'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],GR[k]));
+// пути-профессии
+const PT={
+ ru:{p_eyebrow:'Пути',p_title:'Пути-профессии',p_sub:'Последовательность курсов, ведущая к конкретной роли.',
+   p_courses:'курсов',p_open:'Открыть путь',p_continue:'Продолжить',p_start:'Начать',p_step:'Шаг',p_done:'пройдено',p_back:'Пути'},
+ tj:{p_eyebrow:'Роҳҳо',p_title:'Роҳҳои касбӣ',p_sub:'Пайдарҳамии курсҳо, ки ба нақши мушаххас мебарад.',
+   p_courses:'курс',p_open:'Кушодани роҳ',p_continue:'Идома',p_start:'Оғоз',p_step:'Қадам',p_done:'гузашт',p_back:'Роҳҳо'},
+ uz:{p_eyebrow:'Йўллар',p_title:'Касб йўллари',p_sub:'Муайян рольга олиб борувчи курслар кетма-кетлиги.',
+   p_courses:'курс',p_open:'Йўлни очиш',p_continue:'Давом',p_start:'Бошлаш',p_step:'Қадам',p_done:'ўтилди',p_back:'Йўллар'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],PT[k]));
+// геймификация: ранги, достижения, лидерборд
+const GM={
+ ru:{rank_label:'Ранг',rank_novice:'Новичок',rank_student:'Ученик',rank_defender:'Защитник',rank_analyst:'Аналитик',rank_expert:'Эксперт',
+   streak_days:'дн. подряд',ach_title:'Достижения',lb_title:'Лидерборд',lb_you:'вы',lb_empty:'Пока пусто — пройдите первый урок.'},
+ tj:{rank_label:'Дараҷа',rank_novice:'Навкор',rank_student:'Шогирд',rank_defender:'Муҳофиз',rank_analyst:'Таҳлилгар',rank_expert:'Коршинос',
+   streak_days:'рӯз пай дар пай',ach_title:'Дастовардҳо',lb_title:'Ҷадвали пешсафон',lb_you:'шумо',lb_empty:'Ҳоло холӣ — аввалин дарсро гузаред.'},
+ uz:{rank_label:'Даража',rank_novice:'Янги бошловчи',rank_student:'Шогирд',rank_defender:'Ҳимоячи',rank_analyst:'Аналитик',rank_expert:'Эксперт',
+   streak_days:'кун кетма-кет',ach_title:'Ютуқлар',lb_title:'Лидерлар жадвали',lb_you:'сиз',lb_empty:'Ҳозирча бўш — биринчи дарсни ўтинг.'}
+};
+Object.keys(T).forEach(k=>Object.assign(T[k],GM[k]));
+// метаданные достижений (иконка + название)
+const ACH={
+ first:{i:'🎯',ru:'Первый урок',tj:'Дарси аввал',uz:'Биринчи дарс'},
+ lessons5:{i:'📚',ru:'5 уроков',tj:'5 дарс',uz:'5 дарс'},
+ lessons20:{i:'🏆',ru:'20 уроков',tj:'20 дарс',uz:'20 дарс'},
+ quiz1:{i:'✅',ru:'Первый тест сдан',tj:'Аввалин тест',uz:'Биринчи тест'},
+ lab1:{i:'🚩',ru:'Первый флаг',tj:'Аввалин флаг',uz:'Биринчи флаг'},
+ course1:{i:'🎓',ru:'Курс пройден',tj:'Курс гузашт',uz:'Курс тугатилди'},
+ course3:{i:'🌟',ru:'3 курса пройдено',tj:'3 курс гузашт',uz:'3 курс тугатилди'},
+ streak3:{i:'🔥',ru:'Серия 3 дня',tj:'3 рӯз пай',uz:'3 кун кетма-кет'},
+ streak7:{i:'⚡',ru:'Серия 7 дней',tj:'7 рӯз пай',uz:'7 кун кетма-кет'},
+ points100:{i:'💯',ru:'100 баллов',tj:'100 хол',uz:'100 балл'}
+};
+
+const L={
+ tj:{dir:'Тоҷикӣ',
+  nav_courses:'Курсҳо',nav_how:'Чӣ тавр меомӯзем',nav_whom:'Барои кӣ',nav_path:'Роҳ',nav_start:'Оғози омӯзиш',
+  hero_badge:'Аз донишгоҳ то кишвар',
+  hero_h1:'Ҳифзи <em>киберии</em> Тоҷикистон аз одамон оғоз мешавад',
+  hero_lead:'Мо ҳифз карданро меомӯзем: шинохтани ҳамлаҳо, бастани осебпазириҳо ва вокуниш ба ҳодисаҳо. Амалия, на танҳо назария.',
+  hero_cta1:'Оғоз кунед',hero_cta2:'Феҳристи курсҳо',
+  stat_courses:'Курсҳо',stat_students:'Донишҷӯён',stat_labs:'Лабораторияҳо',stat_ctf:'Супоришҳои CTF',
+  lvl_eyebrow:'Сатҳҳо',lvl_title:'Аз сифр то мутахассис',lvl_sub:'Се сатҳ, то ҳар кас аз ҷойи муносиб оғоз кунад.',
+  trk_eyebrow:'Самтҳо',trk_title:'Чорроҳаи таълим',
+  cat_eyebrow:'Феҳрист',cat_title:'Феҳристи курсҳо',cat_sub:'Ҳама курсҳо ба ҳифз нигаронида шудаанд: фаҳмидани ҳамла барои пешгирии он.',
+  f_level:'Сатҳ:',f_track:'Самт:',all:'Ҳама',cat_empty:'Бо ин филтр курс нест.',
+  how_eyebrow:'Чӣ тавр меомӯзем',how_title:'Назария, амалия ва мураббии ҳушманд',
+  whom_eyebrow:'Барои кӣ',whom_title:'Барои кӣ пешбинӣ шудааст',
+  path_eyebrow:'Роҳ',path_title:'Аз донишгоҳ то тамоми кишвар',path_sub:'Аввал дар ДДХ, баъд дигар донишгоҳҳо ва мутахассисони Тоҷикистон.',
+  men_eyebrow:'Мураббиён',men_title:'Таълим аз амалкунандагон',men_sub:'Дарсҳоро мутахассисони воқеии соҳа мегузаронанд.',
+  band_title:'Омодаед Тоҷикистонро ҳифз кунед?',band_sub:'Аз курси ройгони «Асосҳои амният» оғоз кунед.',band_cta1:'Ройгон оғоз кунед',band_cta2:'Барои донишгоҳ',
+  foot_about:'Академияи киберамният. Таълими амалии ҳифз барои донишҷӯён, мутахассисон ва ташкилотҳои Тоҷикистон.',
+  foot_contact:'Лоиҳаи Маркази зеҳни сунъии ДДХ. Намунаи намоишӣ.',
+  foot_note:'Намунаи намоишӣ. Ҳамоҳанг бо барномаи миллии амнияти киберии Тоҷикистон. Ҳамаи курсҳо ба ҳифз нигаронида шудаанд.',
+  levels:[
+   ['01','Ибтидоӣ','Барои онҳое, ки аз сифр оғоз мекунанд','Асосҳои амният, гигиенаи рақамӣ ва ҳифз аз фиреб.',33],
+   ['02','Асосӣ','Мутахассиси сатҳи junior–middle','Малакаҳои асосӣ: ҳифзи шабака, дастгоҳҳо ва барномаҳо.',66],
+   ['03','Пешрафта','Мутахассиси сатҳи middle+–senior','Вокуниш ба ҳодисаҳо, таҳлил ва ҳифзи низомҳои бонкӣ.',100]],
+  tracks:[['basics','Асосҳои амният','Мафҳумҳо, хавфҳо ва тарзи фикрронии ҳифз.'],
+   ['defense','Ҳифз ва мудофиа','Бастани осебпазириҳо, ҳифзи шабака ва дастгоҳҳо.'],
+   ['response','Вокуниш ба ҳодисаҳо','Ошкор, таҳлил ва рафъи ҳамлаҳо.'],
+   ['dev','Коркарди бехатар','Навиштани барномаҳои бехатар.']],
+  how:[['Лексияҳо ва маводҳо','Видео, матн ва мисолҳои воқеӣ бо се забон.'],
+   ['Лабораторияҳои амалӣ','Дар муҳити бехатар малака ба даст оред.'],
+   ['Супоришҳои CTF','Бозиҳои мудофиавӣ (blue team) барои таҷриба.'],
+   ['Мураббии ҳушманд','Ёрдамчии зеҳни сунъӣ шабонарӯзӣ ба саволҳо ҷавоб медиҳад.']],
+  whom:[['Донишҷӯён',['Аз сифр то касб','Шаҳодатнома ва портфолио','Курсҳои ройгони ибтидоӣ']],
+   ['Мутахассисони амният',['Малакаҳои пешрафта','Вокуниш ба ҳодисаҳои воқеӣ','Лабораторияҳо ва CTF']],
+   ['Ташкилотҳо',['Омӯзиши кормандон','Ҳифз аз фишинг','Ҳисобот оид ба пешрафт']]],
+  steps:[['Марҳилаи 1','Оғоз дар ДДХ','Донишҷӯён ва устодони Донишгоҳи давлатии Хуҷанд.'],
+   ['Марҳилаи 2','Дигар донишгоҳҳо','Донишгоҳҳои Суғд ва кишвар ҳамроҳ мешаванд.'],
+   ['Марҳилаи 3','Тамоми кишвар','Мутахассисон ва ташкилотҳои Тоҷикистон.']],
+  mentors:[['SOC','Аналитики SOC','Мониторинг ва вокуниш'],['IR','Мутахассиси вокуниш','Таҳлили ҳодисаҳо'],
+   ['NET','Муҳандиси шабака','Ҳифзи шабака'],['CR','Криптограф','Рамзгузорӣ ва калидҳо']]
+ },
+ ru:{dir:'Русский',
+  nav_courses:'Курсы',nav_how:'Как учимся',nav_whom:'Для кого',nav_path:'Путь',nav_start:'Начать учиться',
+  hero_badge:'От университета к стране',
+  hero_h1:'<em>Киберзащита</em> Таджикистана начинается с людей',
+  hero_lead:'Мы учим защищать: распознавать атаки, закрывать уязвимости и отвечать на инциденты. Практика, а не только теория.',
+  hero_cta1:'Начать',hero_cta2:'Каталог курсов',
+  stat_courses:'Курсы',stat_students:'Студенты',stat_labs:'Лаборатории',stat_ctf:'Задания CTF',
+  lvl_eyebrow:'Уровни',lvl_title:'От нуля до специалиста',lvl_sub:'Три уровня, чтобы каждый начал с подходящего места.',
+  trk_eyebrow:'Направления',trk_title:'Перекрёсток обучения',
+  cat_eyebrow:'Каталог',cat_title:'Каталог курсов',cat_sub:'Все курсы — про защиту: понять атаку, чтобы её предотвратить.',
+  f_level:'Уровень:',f_track:'Направление:',all:'Все',cat_empty:'С этим фильтром курсов нет.',
+  how_eyebrow:'Как учимся',how_title:'Теория, практика и ИИ-наставник',
+  whom_eyebrow:'Для кого',whom_title:'Кому подходит',
+  path_eyebrow:'Путь',path_title:'От университета ко всей стране',path_sub:'Сначала в ХГУ, затем другие вузы и специалисты Таджикистана.',
+  men_eyebrow:'Наставники',men_title:'Учат практики',men_sub:'Занятия ведут действующие специалисты отрасли.',
+  band_title:'Готовы защищать Таджикистан?',band_sub:'Начните с бесплатного курса «Основы безопасности».',band_cta1:'Начать бесплатно',band_cta2:'Для вуза',
+  foot_about:'Академия кибербезопасности. Практическое обучение защите для студентов, специалистов и организаций Таджикистана.',
+  foot_contact:'Проект Центра ИИ ХГУ. Демонстрационный прототип.',
+  foot_note:'Демонстрационный прототип. В русле национальной программы кибербезопасности Таджикистана. Все курсы с защитным уклоном.',
+  levels:[
+   ['01','Начальный','Для тех, кто начинает с нуля','Основы безопасности, цифровая гигиена и защита от обмана.',33],
+   ['02','Базовый','Специалист уровня junior–middle','Ключевые навыки: защита сети, устройств и приложений.',66],
+   ['03','Продвинутый','Специалист уровня middle+–senior','Реагирование на инциденты, анализ и защита банковских систем.',100]],
+  tracks:[['basics','Основы ИБ','Понятия, риски и образ мышления защитника.'],
+   ['defense','Защита и оборона','Закрытие уязвимостей, защита сети и устройств.'],
+   ['response','Реагирование','Обнаружение, анализ и устранение атак.'],
+   ['dev','Безопасная разработка','Как писать защищённые приложения.']],
+  how:[['Лекции и материалы','Видео, тексты и реальные примеры на трёх языках.'],
+   ['Практические лаборатории','Отрабатывайте навыки в безопасной среде.'],
+   ['Задания CTF','Оборонительные игры (blue team) для практики.'],
+   ['ИИ-наставник','Помощник на ИИ отвечает на вопросы круглосуточно.']],
+  whom:[['Студенты',['От нуля до профессии','Сертификат и портфолио','Бесплатные базовые курсы']],
+   ['Специалисты по ИБ',['Продвинутые навыки','Реальные инциденты','Лаборатории и CTF']],
+   ['Организации',['Обучение сотрудников','Защита от фишинга','Отчёты о прогрессе']]],
+  steps:[['Этап 1','Старт в ХГУ','Студенты и преподаватели Худжандского государственного университета.'],
+   ['Этап 2','Другие вузы','Подключаются университеты Согда и страны.'],
+   ['Этап 3','Вся страна','Специалисты и организации Таджикистана.']],
+  mentors:[['SOC','Аналитик SOC','Мониторинг и реагирование'],['IR','Специалист по реагированию','Разбор инцидентов'],
+   ['NET','Сетевой инженер','Защита сети'],['CR','Криптограф','Шифрование и ключи']]
+ },
+ uz:{dir:'Ўзбекча',
+  nav_courses:'Курслар',nav_how:'Қандай ўқиймиз',nav_whom:'Кимга',nav_path:'Йўл',nav_start:'Ўқишни бошлаш',
+  hero_badge:'Университетдан мамлакатгача',
+  hero_h1:'Тожикистон <em>киберҳимояси</em> одамлардан бошланади',
+  hero_lead:'Биз ҳимоя қилишни ўргатамиз: ҳужумларни таниш, заифликларни ёпиш ва ҳодисаларга жавоб бериш. Назария эмас, амалиёт.',
+  hero_cta1:'Бошлаш',hero_cta2:'Курслар рўйхати',
+  stat_courses:'Курслар',stat_students:'Талабалар',stat_labs:'Лабораториялар',stat_ctf:'CTF топшириқлар',
+  lvl_eyebrow:'Даражалар',lvl_title:'Нолдан мутахассисгача',lvl_sub:'Уч даража — ҳар ким ўзига мос жойдан бошлайди.',
+  trk_eyebrow:'Йўналишлар',trk_title:'Таълим чорраҳаси',
+  cat_eyebrow:'Рўйхат',cat_title:'Курслар рўйхати',cat_sub:'Барча курслар ҳимоя ҳақида: ҳужумни тушуниб, олдини олиш.',
+  f_level:'Даража:',f_track:'Йўналиш:',all:'Барчаси',cat_empty:'Бу фильтр бўйича курс йўқ.',
+  how_eyebrow:'Қандай ўқиймиз',how_title:'Назария, амалиёт ва СИ-мураббий',
+  whom_eyebrow:'Кимга',whom_title:'Кимга мос',
+  path_eyebrow:'Йўл',path_title:'Университетдан бутун мамлакатгача',path_sub:'Аввал ХДУда, сўнг бошқа олийгоҳлар ва Тожикистон мутахассислари.',
+  men_eyebrow:'Мураббийлар',men_title:'Амалиётчилар ўргатади',men_sub:'Дарсларни соҳанинг амалдаги мутахассислари олиб боради.',
+  band_title:'Тожикистонни ҳимоя қилишга тайёрмисиз?',band_sub:'«Хавфсизлик асослари» бепул курсидан бошланг.',band_cta1:'Бепул бошлаш',band_cta2:'Олийгоҳ учун',
+  foot_about:'Киберхавфсизлик академияси. Тожикистон талабалари, мутахассислари ва ташкилотлари учун амалий ҳимоя таълими.',
+  foot_contact:'ХДУ СИ Маркази лойиҳаси. Намойиш прототипи.',
+  foot_note:'Намойиш прототипи. Тожикистон миллий киберхавфсизлик дастурига мувофиқ. Барча курслар ҳимоя йўналишида.',
+  levels:[
+   ['01','Бошланғич','Нолдан бошловчилар учун','Хавфсизлик асослари, рақамли гигиена ва алдовдан ҳимоя.',33],
+   ['02','Асосий','junior–middle даражаси','Асосий кўникмалар: тармоқ, қурилма ва иловаларни ҳимоя қилиш.',66],
+   ['03','Юқори','middle+–senior даражаси','Ҳодисаларга жавоб, таҳлил ва банк тизимларини ҳимоя қилиш.',100]],
+  tracks:[['basics','Хавфсизлик асослари','Тушунчалар, хатарлар ва ҳимоячи тафаккури.'],
+   ['defense','Ҳимоя ва мудофаа','Заифликларни ёпиш, тармоқ ва қурилмаларни ҳимоя қилиш.'],
+   ['response','Ҳодисаларга жавоб','Аниқлаш, таҳлил ва ҳужумни бартараф этиш.'],
+   ['dev','Хавфсиз ишлаб чиқиш','Хавфсиз иловалар ёзиш.']],
+  how:[['Маърузалар ва материаллар','Видео, матн ва ҳаётий мисоллар уч тилда.'],
+   ['Амалий лабораториялар','Хавфсиз муҳитда кўникма ҳосил қилинг.'],
+   ['CTF топшириқлар','Мудофаа ўйинлари (blue team) амалиёт учун.'],
+   ['СИ-мураббий','Сунъий интеллект ёрдамчиси саволларга доим жавоб беради.']],
+  whom:[['Талабалар',['Нолдан касбгача','Сертификат ва портфолио','Бепул бошланғич курслар']],
+   ['Хавфсизлик мутахассислари',['Юқори кўникмалар','Ҳаётий ҳодисалар','Лабораториялар ва CTF']],
+   ['Ташкилотлар',['Ходимларни ўқитиш','Фишингдан ҳимоя','Тараққиёт ҳисоботлари']]],
+  steps:[['1-босқич','ХДУда старт','Хўжанд давлат университети талабалари ва ўқитувчилари.'],
+   ['2-босқич','Бошқа олийгоҳлар','Суғд ва мамлакат университетлари қўшилади.'],
+   ['3-босқич','Бутун мамлакат','Тожикистон мутахассислари ва ташкилотлари.']],
+  mentors:[['SOC','SOC аналитиги','Мониторинг ва жавоб'],['IR','Жавоб мутахассиси','Ҳодисалар таҳлили'],
+   ['NET','Тармоқ муҳандиси','Тармоқ ҳимояси'],['CR','Криптограф','Шифрлаш ва калитлар']]
+ }
+};
+
+// Страница курса — тексты по языкам
+const CP={
+ tj:{open:'Кушодан',back:'← Бозгашт ба феҳрист',cont:'Идомаи омӯзиш',prog:'Гузашт',
+  m_lessons:'дарс',m_hours:'соат',m_level:'сатҳ',tabs:['Барнома','Лаборатория','CTF'],
+  learn_t:'Чиро аз худ мекунед',learn:['Шинохтани ҳамла ва баҳодиҳии хавф','Бастани осебпазирӣ ва танзими ҳифз','Вокуниши дуруст ба ҳодиса'],
+  tutor_t:'Мураббии ҳушманд',chat:[['u','Чаро ҳамлаи zero-click хатарноктар аст?'],['a','Он ба амали шумо ниёз надорад — клике нест, ки «накунед». Пас ҳифзи асосӣ навсозӣ ва Lockdown Mode аст. Дар дарси 5 мебинем.']],ask_ph:'Саволатонро нависед…',
+  cert_t:'Шаҳодатнома',cert_s:'Пас аз анҷоми ҳамаи дарсҳо ва супоришҳо дода мешавад.',
+  module:'Модул',modules:['Муқаддима ва хавфҳо','Ҳифз дар амал','Вокуниш ва санҷиш'],
+  lessons:['Хавф ва хатар чист','Модели ҳамлагар','Таҳлили ҳодисаи воқеӣ','Нишонаҳои ҳамла','Воситаҳои ҳифз','Амалия дар лаборатория','Чӣ тавр вокуниш кунем','Рӯйхати ҳифз','Санҷиши ниҳоӣ'],
+  ltype:{video:'Видео',read:'Хониш',lab:'Лаборатория',quiz:'Санҷиш'},done:'Гузашт',cur:'Ҳозир',min:'дақ',
+  sample_body:'Таҳлили кӯтоҳ: ҳамла аз нигоҳи ҳифзкунанда чӣ гуна аст ва аввал ба кадом нишонаҳо бояд нигоҳ кард. Баъд дар лаборатория онро дар стенди бехатар такрор мекунед.',
+  tip:'Қоидаи ҳифз: низомро сари вақт навсозӣ кунед — аксари ҳамлаҳо осебпазириҳои аллакай бастаро истифода мебаранд.',
+  mark:'Гузашташуда қайд кунед',next:'Дарси навбатӣ',
+  lab_t:'Лаборатория',lab_b:'Стенди бехатар, ки дар он ҳифзро машқ мекунед: нишонаҳои ҳамларо меёбед ва осебпазириро мебандед. Маълумот таълимӣ.',
+  ctf_t:'Супориши CTF',ctf_b:'Бозии мудофиавӣ (blue team): аз рӯи журналҳо дастгоҳи заданашударо ёбед ва ҳамларо боздоред.'},
+ ru:{open:'Открыть',back:'← Назад к каталогу',cont:'Продолжить обучение',prog:'Пройдено',
+  m_lessons:'уроков',m_hours:'часов',m_level:'уровень',tabs:['Программа','Лаборатория','CTF'],
+  learn_t:'Что вы освоите',learn:['Распознавать атаку и оценивать риск','Закрывать уязвимости и настраивать защиту','Правильно реагировать на инцидент'],
+  tutor_t:'ИИ-наставник',chat:[['u','Чем zero-click атака опаснее обычной?'],['a','Ей не нужно ваше действие — нет клика, который можно «не сделать». Поэтому главная защита — обновления и Lockdown Mode. Разберём в уроке 5.']],ask_ph:'Задайте вопрос по уроку…',
+  cert_t:'Сертификат',cert_s:'Выдаётся по завершении всех уроков и заданий.',
+  module:'Модуль',modules:['Введение и угрозы','Защита на практике','Реагирование и проверка'],
+  lessons:['Что такое угроза и риск','Модель злоумышленника','Разбор реального случая','Признаки атаки','Инструменты защиты','Практика в лаборатории','Как реагировать','Чек-лист защиты','Итоговый тест'],
+  ltype:{video:'Видео',read:'Чтение',lab:'Лаборатория',quiz:'Тест'},done:'Пройдено',cur:'Сейчас',min:'мин',
+  sample_body:'Короткий разбор: как выглядит атака с точки зрения защитника и на какие признаки смотреть в первую очередь. Дальше в лаборатории вы повторите это на безопасном стенде.',
+  tip:'Правило защиты: обновляйте систему вовремя — большинство атак используют уже закрытые уязвимости.',
+  mark:'Отметить пройденным',next:'Следующий урок',
+  lab_t:'Лаборатория',lab_b:'Безопасный стенд, где вы отрабатываете защиту: находите признаки атаки и закрываете уязвимость. Данные учебные.',
+  ctf_t:'CTF-задание',ctf_b:'Оборонительная игра (blue team): по журналам найдите заражённое устройство и остановите атаку.'},
+ uz:{open:'Очиш',back:'← Рўйхатга қайтиш',cont:'Ўқишни давом эттириш',prog:'Ўтилди',
+  m_lessons:'дарс',m_hours:'соат',m_level:'даража',tabs:['Дастур','Лаборатория','CTF'],
+  learn_t:'Нимани эгаллайсиз',learn:['Ҳужумни таниш ва хатарни баҳолаш','Заифликни ёпиш ва ҳимояни созлаш','Ҳодисага тўғри жавоб бериш'],
+  tutor_t:'СИ-мураббий',chat:[['u','Zero-click ҳужуми нега хавфлироқ?'],['a','У сизнинг ҳаракатингизга муҳтож эмас — «босмаслик» мумкин бўлган клик йўқ. Шунинг учун асосий ҳимоя — янгилаш ва Lockdown Mode. 5-дарсда кўрамиз.']],ask_ph:'Дарс бўйича савол ёзинг…',
+  cert_t:'Сертификат',cert_s:'Барча дарс ва топшириқлар якунида берилади.',
+  module:'Модул',modules:['Кириш ва таҳдидлар','Амалда ҳимоя','Жавоб ва текшириш'],
+  lessons:['Таҳдид ва хатар нима','Ҳужумчи модели','Ҳаётий ҳодиса таҳлили','Ҳужум белгилари','Ҳимоя воситалари','Лабораторияда амалиёт','Қандай жавоб бериш','Ҳимоя рўйхати','Якуний тест'],
+  ltype:{video:'Видео',read:'Ўқиш',lab:'Лаборатория',quiz:'Тест'},done:'Ўтилди',cur:'Ҳозир',min:'дақ',
+  sample_body:'Қисқа таҳлил: ҳужум ҳимоячи нуқтаи назаридан қандай кўринади ва аввал қайси белгиларга қараш керак. Сўнг лабораторияда буни хавфсиз стендда такрорлайсиз.',
+  tip:'Ҳимоя қоидаси: тизимни ўз вақтида янгиланг — кўп ҳужумлар аллақачон ёпилган заифликлардан фойдаланади.',
+  mark:'Ўтилди деб белгилаш',next:'Кейинги дарс',
+  lab_t:'Лаборатория',lab_b:'Хавфсиз стенд: ҳимояни машқ қиласиз — ҳужум белгиларини топиб, заифликни ёпасиз. Маълумотлар ўқув.',
+  ctf_t:'CTF топшириқ',ctf_b:'Мудофаа ўйини (blue team): журналлар бўйича зарарланган қурилмани топиб, ҳужумни тўхтатинг.'}
+};
+
+// Запасной каталог (используется, если API недоступен, напр. при открытии файла напрямую)
+const FALLBACK=[
+ {t:'basics',l:1,h:12, tj:['Асосҳои амнияти иттилоотӣ','Хавфҳо, хатарҳо ва ҳифз — қадами аввал.'],ru:['Основы информационной безопасности','Угрозы, риски и защита — первый шаг.'],uz:['Ахборот хавфсизлиги асослари','Таҳдидлар, хатарлар ва ҳимоя — биринчи қадам.']},
+ {t:'basics',l:1,h:8, tj:['Гигиенаи рақамӣ ва гузарвожаҳо','Ҳисобҳои худро чӣ тавр ҳифз кунем.'],ru:['Цифровая гигиена и пароли','Как защитить свои учётные записи.'],uz:['Рақамли гигиена ва пароллар','Ҳисобларни қандай ҳимоя қилиш.']},
+ {t:'defense',l:1,h:10, tj:['Ҳифз аз фишинг ва муҳандисии иҷтимоӣ','Фиребро шиносед ва ба он надаромед.'],ru:['Защита от фишинга и социальной инженерии','Распознавайте обман и не попадайтесь.'],uz:['Фишинг ва ижтимоий муҳандисликдан ҳимоя','Алдовни таниб, тузоққа тушманг.']},
+ {t:'defense',l:2,h:14, tj:['Барномаҳои ҷосусӣ: шинохт ва ҳифз','Чӣ тавр заданашавии телефонро ошкор кунем.'],ru:['Шпионские программы: распознать и защититься','Как обнаружить заражение телефона.'],uz:['Жосус дастурлар: таниш ва ҳимоя','Телефон зарарланганини қандай аниқлаш.']},
+ {t:'defense',l:2,h:12, tj:['Амнияти дастгоҳҳои мобилӣ','Телефон ва планшетро бехатар созед.'],ru:['Безопасность мобильных устройств','Сделайте телефон и планшет безопасными.'],uz:['Мобил қурилмалар хавфсизлиги','Телефон ва планшетни хавфсиз қилинг.']},
+ {t:'defense',l:2,h:16, tj:['Ҳифзи шабака ва файрволҳо','Шабакаро аз ҳамлаҳо муҳофизат кунед.'],ru:['Сетевая защита и фаерволы','Защитите сеть от атак.'],uz:['Тармоқ ҳимояси ва файрволлар','Тармоқни ҳужумлардан ҳимоя қилинг.']},
+ {t:'basics',l:2,h:14, tj:['Асосҳои криптография','Рамзгузорӣ чӣ тавр кор мекунад.'],ru:['Основы криптографии','Как работает шифрование.'],uz:['Криптография асослари','Шифрлаш қандай ишлайди.']},
+ {t:'response',l:3,h:18, tj:['Вокуниш ба ҳодисаҳо','Нақшаи амал ҳангоми ҳамла.'],ru:['Реагирование на инциденты','План действий во время атаки.'],uz:['Ҳодисаларга жавоб бериш','Ҳужум пайтида ҳаракат режаси.']},
+ {t:'response',l:3,h:20, tj:['Таҳлили барномаҳои зараровар','Рафтор ва нишонаҳои хатар — бехатар.'],ru:['Анализ вредоносного ПО','Поведение и индикаторы — безопасно.'],uz:['Зарарли дастурлар таҳлили','Хатти-ҳаракат ва хатар белгилари — хавфсиз.']},
+ {t:'defense',l:3,h:22, tj:['Ҳифзи низомҳои бонкӣ','Амнияти бонкҳо ва пардохтҳо.'],ru:['Защита банковских систем','Безопасность банков и платежей.'],uz:['Банк тизимларини ҳимоя қилиш','Банклар ва тўловлар хавфсизлиги.']},
+ {t:'dev',l:2,h:16, tj:['Коркарди бехатари барномаҳо','Хатогиҳои маъмулро пешгирӣ кунед.'],ru:['Безопасная разработка приложений','Предотвращайте типичные ошибки.'],uz:['Иловаларни хавфсиз ишлаб чиқиш','Оддий хатоларнинг олдини олинг.']},
+ {t:'response',l:3,h:16, tj:['Blue Team CTF: мудофиа дар амал','Дар машқи ҷангӣ ҳимоя кунед.'],ru:['Blue Team CTF: оборона в бою','Защищайтесь в боевом учении.'],uz:['Blue Team CTF: жангда мудофаа','Жанговар машқда ҳимояланинг.']}
+];
+
+let lang='ru', fLevel=0, fTrack='all';
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+
+function setLang(x){
+  lang=x; const d=L[x];
+  document.documentElement.lang = x==='ru'?'ru':(x==='tj'?'tg':'uz');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===x));
+  document.querySelectorAll('[data-i]').forEach(n=>{const v=d[n.dataset.i]; if(v!=null)n.innerHTML=v});
+  render();
+  if(cur) renderCourse();
+  if(typeof updateAuthUI==='function') updateAuthUI();
+  if(authOpen) applyAuthLabels();
+  if(!document.getElementById('dashView').hidden) renderDash();
+  if(!document.getElementById('teachView').hidden) renderTeach();
+  if(gmOpen){const gid=document.getElementById('groupModal').dataset.gid; if(gid)renderGroupStats(+gid);}
+  if(typeof renderPaths==='function') renderPaths();
+  if(!document.getElementById('pathView').hidden) renderPathView();
+  try{localStorage.setItem('amniyat_lang',x)}catch(e){}
+}
+
+function render(){
+  const d=L[lang];
+  // levels
+  const lv=$('#levels'); lv.innerHTML='';
+  d.levels.forEach(([n,name,tag,desc,pct])=>{
+    lv.append(el('div','level',`<div class="n">${n}</div><h3>${name}</h3><div class="tag">${tag}</div><p>${desc}</p><div class="bar"><i style="width:${pct}%"></i></div>`));
+  });
+  // tracks
+  const tr=$('#tracks'); tr.innerHTML='';
+  d.tracks.forEach(([k,name,desc])=>{
+    tr.append(el('div','track',`<div class="ic" style="background:${TRK_COLOR[k]}">${ICONS[TRK_ICON[k]]}</div><h3>${name}</h3><p>${desc}</p>`));
+  });
+  // how
+  const h4=$('#how4'); h4.innerHTML='';
+  d.how.forEach(([t,p],i)=>h4.append(el('div','card',`<div class="num">0${i+1}</div><h3>${t}</h3><p>${p}</p>`)));
+  // whom
+  const w=$('#whom3'); w.innerHTML='';
+  d.whom.forEach(([t,items])=>w.append(el('div','card',`<h3>${t}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`)));
+  // steps
+  const st=$('#steps'); st.innerHTML='';
+  d.steps.forEach(([ph,t,p])=>st.append(el('div','pstep',`<div class="ph">${ph}</div><h3>${t}</h3><p>${p}</p>`)));
+  // mentors
+  const m=$('#mentors'); m.innerHTML='';
+  d.mentors.forEach(([ini,t,r])=>m.append(el('div','mentor',`<div class="ava">${ini}</div><h3>${t}</h3><span>${r}</span>`)));
+  // filters
+  const levelNames=['',d.levels[0][1],d.levels[1][1],d.levels[2][1]];
+  const fl=$('#fLevel'); fl.innerHTML='';
+  const addChip=(host,label,active,on)=>{const c=el('button','chip',label);c.setAttribute('aria-pressed',active);c.onclick=on;host.append(c)};
+  addChip(fl,d.all,fLevel===0,()=>{fLevel=0;render()});
+  [1,2,3].forEach(n=>addChip(fl,levelNames[n],fLevel===n,()=>{fLevel=n;render()}));
+  const ft=$('#fTrack'); ft.innerHTML='';
+  addChip(ft,d.all,fTrack==='all',()=>{fTrack='all';render()});
+  d.tracks.forEach(([k,name])=>addChip(ft,name,fTrack===k,()=>{fTrack=k;render()}));
+  // grid
+  const g=$('#grid'); g.innerHTML='';
+  const trackName=k=>d.tracks.find(t=>t[0]===k)[1];
+  const list=COURSES.filter(c=>(fLevel===0||c.l===fLevel)&&(fTrack==='all'||c.t===fTrack));
+  $('#empty').hidden=list.length>0;
+  list.forEach(c=>{
+    const[title,desc]=c[lang];
+    const card=el('article','course',
+      `<div class="top"><span class="pill lvl">${levelNames[c.l]}</span><span class="pill trk">${trackName(c.t)}</span></div>
+       <h3>${title}</h3><p>${desc}</p>
+       <div class="foot"><span>${c.h} ${lang==='ru'?'ч':'соат'}</span><span style="color:var(--indigo-2);font-weight:600">${CP[lang].open} →</span></div>`);
+    card.style.cursor='pointer';
+    card.setAttribute('role','button');
+    card.tabIndex=0;
+    card.onclick=()=>openCourse(c);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCourse(c)}};
+    g.append(card);
+  });
+}
+let cur=null, cvTab=0;
+const LGLYPH={video:'►',read:'≡',lab:'⚗',quiz:'?'};
+
+function lessonTitle(les,i){return (les.title&&les.title[lang])||CP[lang].lessons[i%CP[lang].lessons.length]}
+function doneSet(){return new Set((ME&&ME.done_ids)||[])}
+
+async function openCourse(c){
+  cur=c; cvTab=0;
+  if(c.slug && !c.lessons){const full=await API.course(c.slug); if(full){cur.lessons=full.lessons}}
+  if(!cur.lessons){ // запасной режим: 9 учебных уроков без id
+    cur.lessons=Array.from({length:9},(_,i)=>({ord:i+1,type:['video','read','video','read','video','lab','read','read','quiz'][i],minutes:[8,10,14,12,10,20,12,9,15][i]}));
+  }
+  tutorLog=(CP[lang].chat||[]).map(([role,text])=>({role,text}));
+  selLesson=null;
+  document.getElementById('top').hidden=true;
+  document.querySelector('header').hidden=true;
+  document.querySelector('footer').hidden=true;
+  document.getElementById('courseView').hidden=false;
+  window.scrollTo(0,0);
+  renderCourse();
+}
+function closeCourse(){
+  cur=null;
+  document.getElementById('courseView').hidden=true;
+  document.querySelector('header').hidden=false;
+  document.getElementById('top').hidden=false;
+  document.querySelector('footer').hidden=false;
+  renderPaths();
+  window.scrollTo(0,0);
+}
+async function markCurrent(){
+  if(!cur||!cur.lessons) return;
+  if(!ME){openAuth('login');return}
+  const done=doneSet();
+  const next=cur.lessons.find(l=>l.id&&!done.has(l.id));
+  if(!next) return;
+  await API.mark(next.id); ME=await API.me(); renderCourse();
+}
+function renderCourse(){
+  if(!cur) return;
+  const c=cur, p=CP[lang], d=L[lang], les=cur.lessons, n=les.length;
+  const levelNames=['',d.levels[0][1],d.levels[1][1],d.levels[2][1]];
+  const trackName=k=>d.tracks.find(t=>t[0]===k)[1];
+  const [title,desc]=c[lang];
+  const done=doneSet();
+  const isDone=l=>l.id&&done.has(l.id);
+  const doneCount=les.filter(isDone).length;
+  const curIdx=les.findIndex(l=>!isDone(l)); // первый непройденный
+  const _act=(selLesson!=null&&selLesson<n)?selLesson:(curIdx>=0?curIdx:0);
+  activeLessonId=les[_act]?les[_act].id:null; // для привязки ИИ-тьютора к уроку
+  $('#cvBack').textContent=p.back;
+  $('#cvHead').innerHTML=`<div class="pills"><span class="pill lvl">${levelNames[c.l]}</span><span class="pill trk">${trackName(c.t)}</span></div>
+    <h1>${title}</h1><p class="desc">${desc}</p>
+    <div class="cv-meta"><span><b>${n}</b> ${p.m_lessons}</span><span><b>${c.h}</b> ${p.m_hours}</span><span><b>${levelNames[c.l]}</b> ${p.m_level}</span></div>`;
+  const pct=Math.round(doneCount/n*100);
+  $('#cvProg').innerHTML=`<div class="row"><span>${p.prog}: ${doneCount}/${n}</span><b>${pct}%</b></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>`+
+    ((pct===100 && cur.slug && ME)?`<a class="btn btn-gold" style="margin-top:.9rem" href="/api/courses/${cur.slug}/certificate?lang=${lang}" target="_blank" rel="noopener">🏅 ${T[lang].cert_get}</a>`:'')+
+    (ME?'':`<p style="color:var(--dim);font-size:.86rem;margin-top:.7rem">${T[lang].a_sub}</p>`);
+  const tb=$('#cvTabs'); tb.innerHTML='';
+  p.tabs.forEach((t,i)=>{const b=el('button',null,t);b.setAttribute('aria-pressed',cvTab===i);b.onclick=()=>{cvTab=i;renderCourse()};tb.append(b)});
+  const body=$('#cvBody'); body.innerHTML='';
+  if(cvTab===0){
+    const activeIdx=(selLesson!=null && selLesson<n)?selLesson:(curIdx>=0?curIdx:0);
+    const mods=Math.ceil(n/3);
+    for(let m=0;m<mods;m++){
+      const mod=el('div','module',`<h3>${p.module} ${m+1}. ${p.modules[m%p.modules.length]}</h3>`);
+      for(let j=0;j<3;j++){
+        const i=m*3+j; if(i>=n) break;
+        const l=les[i], type=l.type||'read', dn=isDone(l);
+        const st=((i===activeIdx)?'sel ':'')+(dn?'done':(i===curIdx?'cur':''));
+        const glyph=dn?'✓':LGLYPH[type];
+        const tag=dn?p.done:(i===curIdx?p.cur:`${l.minutes||10} ${p.min}`);
+        const row=el('div','lesson '+st.trim(),`<div class="lic">${glyph}</div><div class="lt"><b>${esc(lessonTitle(l,i))}</b><span>${p.ltype[type]}</span></div><div class="ls">${tag}</div>`);
+        row.id='lrow'+i; row.onclick=()=>{selLesson=i;renderCourse()};
+        mod.append(row);
+      }
+      body.append(mod);
+    }
+    const l=les[activeIdx], type=l.type||'read';
+    const box=el('div','sample'); body.append(box);
+    if(type==='quiz' && l.id){
+      renderQuiz(box, l, activeIdx);
+    }else if(type==='lab' && l.id){
+      renderLab(box, l, activeIdx);
+    }else{
+      const dn=isDone(l);
+      box.innerHTML=`<div class="pills" style="display:flex;gap:.5rem;margin-bottom:.4rem"><span class="pill trk">${p.ltype[type]}</span></div>
+         <h3>${esc(lessonTitle(l,activeIdx))}</h3><p>${type==='lab'?p.lab_b:p.sample_body}</p>
+         <div class="tip">🛡 ${p.tip}</div><div class="acts"></div>`;
+      const acts=box.querySelector('.acts');
+      if(dn){acts.innerHTML=`<span class="pill lvl">✓ ${p.done}</span>`;}
+      else{const bm=el('button','btn btn-gold',p.mark); bm.onclick=()=>markLesson(l); acts.append(bm);}
+    }
+  }else if(cvTab===1){
+    body.append(el('div','sample',`<h3>${p.lab_t}</h3><p>${p.lab_b}</p>`));
+  }else{
+    body.append(el('div','sample',`<h3>${p.ctf_t}</h3><p>${p.ctf_b}</p>`));
+  }
+  $('#cvAside').innerHTML=`
+    <div><h3>${p.learn_t}</h3><ul>${p.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="tutor"><h3>${p.tutor_t}</h3><div class="chat" id="tutorChat">${tutorLog.map(m=>`<div class="bub ${m.role}">${esc(m.text)}</div>`).join('')}</div>
+      <div class="ask"><input id="tutorInput" placeholder="${p.ask_ph}" aria-label="${p.ask_ph}"><button class="btn btn-line" id="tutorSend">→</button></div></div>
+    <div class="cert"><div class="ic">🏅</div><h3>${p.cert_t}</h3><p style="color:var(--dim);font-size:.9rem">${p.cert_s}</p></div>`;
+  const ts=$('#tutorSend'), ti=$('#tutorInput');
+  if(ts){ts.onclick=askTutor; ti.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();askTutor()}});}
+  const ch=$('#tutorChat'); if(ch) ch.scrollTop=ch.scrollHeight;
+}
+async function askTutor(){
+  const inp=$('#tutorInput'); if(!inp) return;
+  const q=inp.value.trim(); if(!q) return;
+  inp.value=''; tutorLog.push({role:'u',text:q}); tutorLog.push({role:'a',text:T[lang].tu_think,pending:true});
+  renderCourse();
+  const res=await API.tutor({message:q,lang,course_slug:cur&&cur.slug,lesson_id:activeLessonId});
+  tutorLog=tutorLog.filter(m=>!m.pending);
+  tutorLog.push({role:'a',text:(res.ok&&res.data&&res.data.answer)?res.data.answer:T[lang].tu_err});
+  renderCourse();
+}
+
+async function markLesson(l){
+  if(!ME){openAuth('login');return}
+  if(!l.id) return;
+  await API.mark(l.id); ME=await API.me(); renderCourse();
+}
+function updateProgressUI(){
+  if(!cur) return;
+  const p=CP[lang], n=cur.lessons.length, done=doneSet();
+  const dc=cur.lessons.filter(l=>l.id&&done.has(l.id)).length, pct=Math.round(dc/n*100);
+  const prog=$('#cvProg');
+  if(prog){const row=prog.querySelector('.row'); if(row)row.innerHTML=`<span>${p.prog}: ${dc}/${n}</span><b>${pct}%</b>`;
+           const bar=prog.querySelector('.pbar i'); if(bar)bar.style.width=pct+'%';}
+  cur.lessons.forEach((l,i)=>{const r=document.getElementById('lrow'+i); if(!r)return;
+    const dn=l.id&&done.has(l.id); r.classList.toggle('done',dn);
+    const lic=r.querySelector('.lic'); if(lic&&dn)lic.textContent='✓';});
+  if(pct===100 && prog && !prog.querySelector('a')) renderCourse(); // показать кнопку сертификата
+}
+async function renderQuiz(box, lesson, idx){
+  const p=CP[lang], t=T[lang];
+  box.classList.add('quiz');
+  box.innerHTML=`<div class="pills" style="display:flex;gap:.5rem;margin-bottom:.4rem"><span class="pill trk">${p.ltype.quiz}</span></div>
+    <h3>${esc(lessonTitle(lesson,idx))}</h3><div id="qBody" style="margin-top:.8rem">…</div>`;
+  let data=quizCache[lesson.id];
+  if(!data){data=await API.getQuiz(lesson.id)||{questions:[]}; quizCache[lesson.id]=data;}
+  const qs=data.questions||[], qb=box.querySelector('#qBody'); qb.innerHTML='';
+  qs.forEach((q,qi)=>{
+    const qd=el('div','q',`<b>${qi+1}. ${esc(q.q[lang]||q.q.ru)}</b>`);
+    q.o.forEach((o,oi)=>{
+      const lab=el('label','opt',`<input type="radio" name="q${lesson.id}_${qi}" value="${oi}"><span>${esc(o[lang]||o.ru)}</span>`);
+      lab.dataset.qi=qi; lab.dataset.oi=oi; qd.append(lab);
+    });
+    qb.append(qd);
+  });
+  const btn=el('button','btn btn-gold',t.q_check), res=el('div',null,''); res.id='qRes';
+  qb.append(btn, res);
+  btn.onclick=async()=>{
+    const answers=qs.map((q,qi)=>{const s=box.querySelector(`input[name="q${lesson.id}_${qi}"]:checked`);return s?+s.value:-1});
+    btn.disabled=true;
+    const r=await API.submitQuiz(lesson.id,answers); btn.disabled=false;
+    if(!r.ok||!r.data){res.innerHTML=`<div class="res failr">${t.tu_err}</div>`;return}
+    const d=r.data;
+    box.querySelectorAll('.opt').forEach(lab=>{const qi=+lab.dataset.qi, oi=+lab.dataset.oi;
+      lab.classList.remove('ok','bad');
+      if(oi===d.correct[qi])lab.classList.add('ok'); else if(answers[qi]===oi)lab.classList.add('bad');});
+    res.innerHTML = d.passed
+      ? `<div class="res pass">✅ ${t.q_pass} — ${d.score}% (${d.right} ${t.q_correct} ${t.d_of} ${d.total})</div>`+((!ME)?`<p style="color:var(--dim);font-size:.88rem">${t.q_login}</p>`:'')
+      : `<div class="res failr">${t.q_fail} ${d.need}% · ${d.score}% (${d.right}/${d.total})</div>`;
+    btn.textContent=t.q_retry;
+    if(d.passed&&ME){ME=await API.me(); updateProgressUI();}
+  };
+}
+
+async function renderLab(box, lesson, idx){
+  const p=CP[lang], t=T[lang], lg=lang;
+  box.classList.add('lab');
+  box.innerHTML=`<div class="pills" style="display:flex;gap:.5rem;margin-bottom:.4rem"><span class="pill trk">${p.ltype.lab}</span></div>
+    <h3>${esc(lessonTitle(lesson,idx))}</h3><div id="labBody" style="margin-top:.6rem">…</div>`;
+  let data=labCache[lesson.id];
+  if(!data){data=await API.getLab(lesson.id); if(data)labCache[lesson.id]=data;}
+  const lb=box.querySelector('#labBody');
+  if(!data){lb.textContent=t.tu_err;return}
+  const brief=(data.brief&&(data.brief[lg]||data.brief.ru))||'';
+  const hint=(data.hint&&(data.hint[lg]||data.hint.ru))||'';
+  lb.innerHTML=`<p>${esc(brief)}</p>
+    <div class="label">${t.l_data}</div><div class="data">${esc(data.data||'')}</div>
+    <button class="hintbtn" id="labHintBtn">💡 ${t.l_hint}</button><div class="hinttext" id="labHint" hidden>${esc(hint)}</div>
+    <div class="flagrow"><input id="labFlag" placeholder="${t.l_flag}" autocomplete="off"><button class="btn btn-gold" id="labSend">${t.l_submit}</button></div>
+    <div id="labRes" style="margin-top:.6rem"></div>`;
+  box.querySelector('#labHintBtn').onclick=()=>{const h=box.querySelector('#labHint');h.hidden=!h.hidden};
+  const send=box.querySelector('#labSend'), inp=box.querySelector('#labFlag'), res=box.querySelector('#labRes');
+  const go=async()=>{
+    const flag=inp.value.trim(); if(!flag) return;
+    send.disabled=true; const r=await API.submitLab(lesson.id,flag); send.disabled=false;
+    if(!r.ok||!r.data){res.innerHTML=`<div class="res failr">${t.tu_err}</div>`;return}
+    if(r.data.correct){
+      res.innerHTML=`<div class="res pass">✅ ${t.l_ok}</div>`+((!ME)?`<p style="color:var(--dim);font-size:.88rem">${t.q_login}</p>`:'');
+      if(ME){ME=await API.me(); updateProgressUI();}
+    }else{res.innerHTML=`<div class="res failr">✗ ${t.l_wrong}</div>`;}
+  };
+  send.onclick=go; inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+}
+
+/* ---------- Вход / регистрация ---------- */
+let authOpen=false, authKind='login';
+function openAuth(kind){authOpen=true;authKind=kind||'login';$('#authModal').hidden=false;$('#authErr').textContent='';$('#aPass').value='';applyAuthLabels();setTimeout(()=>$('#aEmail').focus(),40)}
+function closeAuth(){authOpen=false;$('#authModal').hidden=true}
+function authMode(kind){authKind=kind;$('#authErr').textContent='';applyAuthLabels()}
+function applyAuthLabels(){
+  const t=T[lang], reg=authKind==='reg';
+  $('#authTitle').textContent=reg?t.a_title_reg:t.a_title_login;
+  $('#authSub').textContent=t.a_sub;
+  $('#tabLogin').textContent=t.signin;$('#tabReg').textContent=t.signup;
+  $('#tabLogin').setAttribute('aria-pressed',!reg);$('#tabReg').setAttribute('aria-pressed',reg);
+  $('#fName').style.display=reg?'block':'none';
+  $('#fRole').style.display=reg?'block':'none';
+  $('#lRole').textContent=t.role_q;
+  $('#roleStudent').textContent=t.role_student;$('#roleTeacher').textContent=t.role_teacher;
+  $('#roleStudent').setAttribute('aria-pressed',selRole==='student');
+  $('#roleTeacher').setAttribute('aria-pressed',selRole==='teacher');
+  $('#lName').textContent=t.f_name;$('#lEmail').textContent=t.f_email;$('#lPass').textContent=t.f_pass;
+  $('#aName').required=reg;
+  $('#aPass').setAttribute('autocomplete',reg?'new-password':'current-password');
+  $('#authSubmit').textContent=reg?t.signup:t.signin;
+}
+async function submitAuth(e){
+  e.preventDefault();
+  const t=T[lang], reg=authKind==='reg';
+  const name=$('#aName').value.trim(), email=$('#aEmail').value.trim(), pass=$('#aPass').value;
+  const err=$('#authErr'); err.textContent='';
+  if(reg && (pass.length<8 || !/[A-Za-zА-Яа-яЁё]/.test(pass) || !/\d/.test(pass))){err.textContent=t.err_short;return false}
+  const res=reg?await API.register(name||email.split('@')[0],email,pass,lang,selRole):await API.login(email,pass);
+  if(res.ok){ME=await API.me();closeAuth();updateAuthUI();renderPaths();if(!$('#dashView').hidden)renderDash();}
+  else if(res.status===401)err.textContent=t.err_cred;
+  else if(res.status===409)err.textContent=t.err_dup;
+  else if(res.status===422)err.textContent=t.err_short;
+  else if(res.status===429)err.textContent=t.err_rate;
+  else err.textContent=t.err_net;
+  return false;
+}
+async function doLogout(){await API.logout();ME=null;if(!$('#dashView').hidden)closeDash();updateAuthUI();renderPaths()}
+function updateAuthUI(){
+  const t=T[lang], a=$('#authArea'); a.innerHTML='';
+  if(ME){
+    const name=el('span','uname',ME.name||ME.email);
+    a.append(name);
+    if(ME.role==='teacher'||ME.role==='admin'){const tb=el('button','btn btn-ghost btn-sm',t.teach);tb.onclick=openTeach;a.append(tb);}
+    const cab=el('button','btn btn-gold btn-sm',t.cabinet); cab.onclick=openDash;
+    const out=el('button','btn btn-ghost btn-sm',t.logout); out.onclick=doLogout;
+    a.append(cab,out);
+  }else{
+    const inb=el('button','btn btn-ghost btn-sm',t.signin); inb.onclick=()=>openAuth('login');
+    const reg=el('button','btn btn-gold btn-sm',t.signup); reg.onclick=()=>openAuth('reg');
+    a.append(inb,reg);
+  }
+}
+
+/* ---------- Личный кабинет ---------- */
+function openDash(){
+  document.getElementById('top').hidden=true;
+  document.querySelector('header').hidden=true;
+  document.querySelector('footer').hidden=true;
+  document.getElementById('courseView').hidden=true;
+  document.getElementById('dashView').hidden=false;
+  window.scrollTo(0,0);
+  renderDash();
+}
+function closeDash(){
+  document.getElementById('dashView').hidden=true;
+  document.querySelector('header').hidden=false;
+  document.getElementById('top').hidden=false;
+  document.querySelector('footer').hidden=false;
+  window.scrollTo(0,0);
+}
+async function renderDash(){
+  if(!ME){closeDash();openAuth('login');return}
+  ME=await API.me()||ME; // свежие ранг/серия/очки
+  const t=T[lang], d=L[lang];
+  const trackName=k=>d.tracks.find(x=>x[0]===k)[1];
+  const levelNames=['',d.levels[0][1],d.levels[1][1],d.levels[2][1]];
+  $('#dashBack').textContent=d.nav_courses?('← '+d.nav_courses):'←';
+  $('#dashHello').textContent=t.d_hello+(ME.name||'')+' 👋';
+  $('#dashMuted').textContent=t.d_muted;
+  $('#dashRank').textContent='★ '+t.rank_label+': '+(t['rank_'+(ME.rank||'novice')]||'');
+  const stk=$('#dashStreak');
+  if(ME.streak>0){stk.hidden=false; stk.textContent=`🔥 ${ME.streak} ${t.streak_days}`;} else {stk.hidden=true;}
+  $('#dashCoursesTitle').textContent=t.d_courses;
+  const mc=await API.myCourses()||[];
+  const totalDone=mc.reduce((s,c)=>s+c.done,0);
+  const totalLes=mc.reduce((s,c)=>s+c.total,0)||1;
+  const active=mc.filter(c=>c.done>0).length;
+  const pct=Math.round(totalDone/totalLes*100);
+  $('#dashStats').innerHTML=
+    `<div class="stat"><b>${totalDone}</b><span>${t.d_stat_done}</span></div>
+     <div class="stat"><b>${totalDone*10}</b><span>${t.d_points}</span></div>
+     <div class="stat"><b>${active}</b><span>${t.d_stat_courses}</span></div>
+     <div class="stat"><b>${pct}%</b><span>${t.d_stat_pct}</span></div>`;
+  const host=$('#dashCourses'); host.innerHTML='';
+  mc.forEach(c=>{
+    const p=Math.round(c.done/(c.total||1)*100);
+    const full=(c.total>0 && c.done===c.total);
+    const cd=el('article','dcard',
+      `<div class="top"><span class="pill lvl">${levelNames[c.level]}</span><span class="pill trk">${trackName(c.track)}</span></div>
+       <h3>${esc(c.title[lang])}</h3>
+       <div class="pbar"><i style="width:${p}%"></i></div>
+       <div class="meta"><span>${c.done} ${t.d_of} ${c.total}</span><span style="color:var(--indigo-2);font-weight:600">${c.done?t.d_cont:t.d_start} →</span></div>`+
+      (full?`<a href="/api/courses/${c.slug}/certificate?lang=${lang}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block;margin-top:.7rem;color:#c08a24;font-weight:700;font-size:.9rem">🏅 ${t.cert_badge}</a>`:''));
+    cd.onclick=()=>{const full=COURSES.find(x=>x.slug===c.slug);if(full){closeDash();openCourse(full)}};
+    host.append(cd);
+  });
+  // группы студента
+  $('#joinTitle').textContent=t.g_join_t; $('#joinBtn').textContent=t.g_join; $('#joinCode').placeholder=t.g_join_ph;
+  $('#joinBtn').onclick=joinGroup;
+  const mg=await API.myGroups()||[];
+  $('#myGroups').innerHTML=mg.map(g=>`<span class="gchip">👥 ${esc(g.name)} · ${t.g_teacher}: ${esc(g.teacher)}</span>`).join('');
+  renderGamify();
+}
+async function renderGamify(){
+  const t=T[lang];
+  $('#achTitle').textContent=t.ach_title; $('#lbTitle').textContent=t.lb_title;
+  // достижения
+  const ach=await API.achievements()||[];
+  const g=$('#achGrid'); g.innerHTML='';
+  ach.forEach(a=>{const m=ACH[a.key]; if(!m)return;
+    g.append(el('div','ach'+(a.earned?' on':''),`<div class="em">${m.i}</div><div class="nm">${esc(m[lang]||m.ru)}</div>`));});
+  // лидерборд
+  const lb=await API.leaderboard()||[];
+  const box=$('#lbBox');
+  if(!lb.length){box.innerHTML=`<p class="empty">${t.lb_empty}</p>`; return}
+  const medal=i=>i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+  box.innerHTML=`<table class="lbtable"><tbody>`+
+    lb.map((r,i)=>`<tr class="${r.me?'meRow':''}"><td class="num">${medal(i)}</td><td>${esc(r.name)}${r.me?` · <b>${t.lb_you}</b>`:''}</td><td class="pts">${r.points}</td></tr>`).join('')+
+    `</tbody></table>`;
+}
+
+/* ---------- Пути-профессии ---------- */
+async function renderPaths(){
+  const t=T[lang], host=$('#pathCards'); if(!host) return;
+  $('#pathsEyebrow').textContent=t.p_eyebrow; $('#pathsTitle').textContent=t.p_title; $('#pathsSub').textContent=t.p_sub;
+  PATHS_DATA=await API.paths()||[];
+  const colFor=ic=>TRK_COLOR[ic==='eye'?'defense':ic==='alert'?'response':ic==='code'?'dev':'basics'];
+  host.innerHTML='';
+  PATHS_DATA.forEach(pth=>{
+    const pct=pth.total?Math.round(pth.done/pth.total*100):0;
+    const card=el('article','pathcard',
+      `<div class="ic" style="background:${colFor(pth.icon)}">${ICONS[pth.icon]||ICONS.shield}</div>
+       <h3>${esc(pth.title[lang]||pth.title.ru)}</h3>
+       <p>${esc(pth.desc[lang]||pth.desc.ru)}</p>
+       <div class="pm"><span>${pth.courses.length} ${t.p_courses}</span><span>${pct}% ${t.p_done}</span></div>
+       <div class="pbar"><i style="width:${pct}%"></i></div>`);
+    card.onclick=()=>openPath(pth.slug);
+    host.append(card);
+  });
+}
+function openPath(slug){
+  curPath=PATHS_DATA.find(p=>p.slug===slug); if(!curPath) return;
+  document.getElementById('top').hidden=true; document.querySelector('header').hidden=true; document.querySelector('footer').hidden=true;
+  document.getElementById('pathView').hidden=false; window.scrollTo(0,0); renderPathView();
+}
+function closePath(){
+  document.getElementById('pathView').hidden=true;
+  document.querySelector('header').hidden=false; document.getElementById('top').hidden=false; document.querySelector('footer').hidden=false;
+  renderPaths(); window.scrollTo(0,0);
+}
+function renderPathView(){
+  if(!curPath) return;
+  const t=T[lang];
+  $('#pathBack').textContent='← '+t.p_back;
+  $('#pathTitle').textContent=curPath.title[lang]||curPath.title.ru;
+  $('#pathDesc').textContent=curPath.desc[lang]||curPath.desc.ru;
+  const pct=curPath.total?Math.round(curPath.done/curPath.total*100):0;
+  $('#pathBar').style.width=pct+'%'; $('#pathProg').textContent=`${curPath.done}/${curPath.total} · ${pct}%`;
+  const host=$('#pathSteps'); host.innerHTML='';
+  curPath.courses.forEach((c,i)=>{
+    const cp=c.total?Math.round(c.done/c.total*100):0, done=c.total>0&&c.done===c.total;
+    const step=el('div','pstepc'+(done?' done':''),
+      `<div class="num">${done?'✓':(i+1)}</div>
+       <div class="pc"><b>${esc(c.title[lang]||c.title.ru)}</b><div class="mini"><i style="width:${cp}%"></i></div></div>
+       <div class="go">${c.done?t.p_continue:t.p_start} →</div>`);
+    step.onclick=()=>{const full=COURSES.find(x=>x.slug===c.slug); if(full){document.getElementById('pathView').hidden=true; openCourse(full);}};
+    host.append(step);
+  });
+}
+
+/* ---------- Панель преподавателя ---------- */
+function openTeach(){
+  if(!ME||(ME.role!=='teacher'&&ME.role!=='admin')){openAuth('login');return}
+  document.getElementById('top').hidden=true;
+  document.querySelector('header').hidden=true;
+  document.querySelector('footer').hidden=true;
+  document.getElementById('courseView').hidden=true;
+  document.getElementById('dashView').hidden=true;
+  document.getElementById('teachView').hidden=false;
+  window.scrollTo(0,0);
+  renderTeach();
+}
+function closeTeach(){
+  document.getElementById('teachView').hidden=true;
+  document.querySelector('header').hidden=false;
+  document.getElementById('top').hidden=false;
+  document.querySelector('footer').hidden=false;
+  render();
+  window.scrollTo(0,0);
+}
+async function refreshCoursesCache(){
+  const api=await API.courses();
+  COURSES=(api&&api.length)?api.map(mapCourse):FALLBACK;
+  if(!document.getElementById('top').hidden) render();
+}
+async function renderTeach(){
+  if(!ME||(ME.role!=='teacher'&&ME.role!=='admin')){closeTeach();openAuth('login');return}
+  const t=T[lang], d=L[lang];
+  $('#teachBack').textContent='← '+(d.nav_courses||'');
+  $('#teachTitle').textContent=t.t_title;$('#teachSub').textContent=t.t_sub;
+  $('#tcNew').textContent=t.t_new;$('#tcHint').textContent=t.t_sub;
+  $('#tlTitle').textContent=t.t_ctitle;$('#tlDesc').textContent=t.t_cdesc;$('#tlSlug').textContent=t.t_slug;
+  $('#tlTrack').textContent=t.t_track;$('#tlLevel').textContent=t.t_level;$('#tlHours').textContent=t.t_hours;
+  $('#ncCreate').textContent=t.t_create;$('#tcMy').textContent=t.t_my;
+  const sel=$('#ncTrack'), keep=sel.value; sel.innerHTML='';
+  d.tracks.forEach(([k,name])=>{const o=document.createElement('option');o.value=k;o.textContent=name;sel.append(o)});
+  if(keep) sel.value=keep;
+  const list=await API.teacherCourses()||[];
+  const host=$('#teachList'); host.innerHTML='';
+  if(!list.length){host.innerHTML=`<p class="empty">${t.t_empty}</p>`;return}
+  const levelNames=['',d.levels[0][1],d.levels[1][1],d.levels[2][1]];
+  const trackName=k=>d.tracks.find(x=>x[0]===k)[1];
+  list.forEach(c=>{
+    const it=el('div','titem',
+      `<div class="th"><span class="pill lvl">${levelNames[c.level]}</span><span class="pill trk">${trackName(c.track)}</span><h3>${esc(c.title[lang]||'')}</h3></div>
+       <div style="color:var(--dim);font-size:.9rem;margin:.4rem 0">${c.lessons_count} ${t.t_lessons}</div>`);
+    (c.lessons||[]).forEach(l=>it.append(el('div','lrow',
+      `<span>${l.ord}.</span><span>${esc((l.title&&l.title[lang])||'')}</span><span style="margin-left:auto">${CP[lang].ltype[l.type]||l.type} · ${l.minutes} ${CP[lang].min}</span>`)));
+    const row=el('div','addl');
+    const ty=document.createElement('select');
+    ['read','video','lab','quiz'].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=CP[lang].ltype[k];ty.append(o)});
+    const mn=document.createElement('input'); mn.type='number'; mn.min='1'; mn.value='10';
+    const ti=document.createElement('input'); ti.placeholder=t.t_ltitle;
+    const bt=el('button','btn btn-line',t.t_add); bt.type='button';
+    bt.onclick=async()=>{if(!ti.value.trim())return; bt.disabled=true;
+      await API.addLesson(c.slug,{type:ty.value,minutes:+mn.value||10,title:{[lang]:ti.value.trim()}});
+      await refreshCoursesCache(); renderTeach();};
+    row.append(ty,mn,ti,bt); it.append(row);
+    host.append(it);
+  });
+  renderGroupsCard();
+}
+async function renderGroupsCard(){
+  const t=T[lang];
+  $('#gTitle').textContent=t.g_title; $('#gNameL').textContent=t.g_name;
+  $('#ngCreate').textContent=t.g_create; $('#ngName').placeholder=t.g_name;
+  const gl=await API.groups()||[], gh=$('#groupList'); gh.innerHTML='';
+  if(!gl.length){gh.innerHTML=`<p class="empty">${t.g_empty}</p>`; return}
+  gl.forEach(g=>{
+    const row=el('div','grp',`<span class="gname">${esc(g.name)}</span><span class="code">${g.code}</span><span class="gm">${g.members} ${t.g_members}</span>`);
+    const sp=el('div','sp');
+    const cp=el('button','btn btn-line btn-sm',t.g_copy);
+    cp.onclick=()=>{try{navigator.clipboard.writeText(g.code)}catch(e){} cp.textContent=t.g_copied; setTimeout(()=>cp.textContent=t.g_copy,1500)};
+    const vw=el('button','btn btn-gold btn-sm',t.g_view); vw.onclick=()=>openGroup(g.id);
+    sp.append(cp,vw); row.append(sp); gh.append(row);
+  });
+}
+async function createGroup(e){
+  e.preventDefault(); const t=T[lang];
+  const name=$('#ngName').value.trim(); if(!name) return false;
+  $('#ngErr').textContent='';
+  const r=await API.groupCreate(name);
+  if(r.ok){$('#groupForm').reset(); renderGroupsCard();} else $('#ngErr').textContent=t.tu_err;
+  return false;
+}
+let gmOpen=false;
+async function openGroup(gid){gmOpen=true; $('#groupModal').hidden=false; await renderGroupStats(gid);}
+function closeGroup(){gmOpen=false; $('#groupModal').hidden=true;}
+async function renderGroupStats(gid){
+  const t=T[lang]; const d=await API.groupStats(gid); if(!d) return;
+  $('#groupModal').dataset.gid=gid;
+  $('#gmName').textContent=d.name; $('#gmCodeLabel').textContent=t.g_code; $('#gmCode').textContent=d.code;
+  const b=$('#gmBody');
+  if(!d.students.length){b.innerHTML=`<p class="empty">${t.g_noone}</p>`; return}
+  const medal=i=>i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+  b.innerHTML=`<table class="gtable"><thead><tr><th>#</th><th>${t.g_student}</th><th>${t.g_done}</th><th>${t.g_points}</th><th>${t.g_completed}</th></tr></thead><tbody>`+
+    d.students.map((s,i)=>`<tr><td class="num">${i+1}</td><td><span class="rankmedal">${medal(i)}</span>${esc(s.name)}</td><td class="num">${s.lessons_done}</td><td class="num">${s.points}</td><td class="num">${s.courses_completed}</td></tr>`).join('')+
+    `</tbody></table>`;
+}
+async function joinGroup(){
+  const t=T[lang]; const code=$('#joinCode').value.trim(); if(!code) return;
+  $('#joinErr').textContent='';
+  const r=await API.groupJoin(code);
+  if(r.ok){$('#joinCode').value=''; renderDash();} else $('#joinErr').textContent=t.g_notfound;
+}
+async function createCourse(e){
+  e.preventDefault();
+  const t=T[lang];
+  const title=$('#ncTitle').value.trim(); if(!title) return false;
+  $('#ncErr').textContent=''; $('#ncOk').textContent='';
+  const body={title:{[lang]:title},desc:{[lang]:$('#ncDesc').value.trim()},
+    slug:$('#ncSlug').value.trim()||title,track:$('#ncTrack').value,
+    level:+$('#ncLevel').value,hours:+$('#ncHours').value||10};
+  const res=await API.createCourse(body);
+  if(res.ok){$('#ncOk').textContent='✓'; $('#courseForm').reset(); $('#ncHours').value='10';
+    await refreshCoursesCache(); renderTeach();}
+  else if(res.status===409) $('#ncErr').textContent=t.err_dup;
+  else $('#ncErr').textContent=t.tu_err;
+  return false;
+}
+
+/* ---------- CTA и доводка ---------- */
+function startLearning(){ ME?openDash():openAuth('reg') }
+function wireStatic(){
+  document.querySelectorAll('[data-i="hero_cta1"],[data-i="band_cta1"]').forEach(b=>b.onclick=startLearning);
+  document.querySelectorAll('[data-i="band_cta2"]').forEach(b=>b.onclick=()=>document.getElementById('path').scrollIntoView({behavior:'smooth'}));
+  $('#authModal').addEventListener('click',e=>{if(e.target.id==='authModal')closeAuth()});
+  $('#groupModal').addEventListener('click',e=>{if(e.target.id==='groupModal')closeGroup()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(authOpen)closeAuth();if(gmOpen)closeGroup();}});
+}
+
+/* ---------- старт ---------- */
+async function boot(){
+  const api=await API.courses();
+  COURSES=(api&&api.length)?api.map(mapCourse):FALLBACK;
+  ME=await API.me();
+  let saved='ru'; try{saved=localStorage.getItem('amniyat_lang')||'ru'}catch(e){}
+  wireStatic();
+  setLang(['tj','ru','uz'].includes(saved)?saved:'ru');
+}
+boot();
+</script>
+</body>
+</html>
